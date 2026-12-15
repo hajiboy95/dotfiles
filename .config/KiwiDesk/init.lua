@@ -37,3 +37,9 @@
 -- KiwiDesk.bind("cmd+alt+left", function()
 --     KiwiDesk.focus("left")
 -- end)
+-- SketchyBar follows this look: the bar reads it with
+-- `kiwidesk look.current` (sketchybar/helpers/theme.lua). Needs the
+-- first KiwiDesk release with `look_change` (after 6.2.1).
+KiwiDesk.on("look_change", function()
+    KiwiDesk.exec("sketchybar --trigger kiwi_look")
+end)

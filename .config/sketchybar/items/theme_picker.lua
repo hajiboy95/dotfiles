@@ -224,6 +224,10 @@ picker_trigger:subscribe("look_set", function(env)
 	end
 end)
 
+-- KiwiDesk's init.lua sends this on its `look_change` event.
+SBAR.add("event", "kiwi_look")
+picker_trigger:subscribe("kiwi_look", THEME.follow_kiwidesk)
+
 THEME.on_change(paint)
 paint()
 
