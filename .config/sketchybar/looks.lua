@@ -329,8 +329,9 @@ PY]]
 	return next(values) and values or nil
 end
 
--- "#RRGGBB" / "#RRGGBBAA" -> 0xAARRGGBB
+-- "#RRGGBB" / "#RRGGBBAA", the "#" optional -> 0xAARRGGBB
 local function argb(hex)
+	hex = "#" .. hex:gsub("^#", "")
 	local rgb = tonumber(hex:sub(2, 7), 16)
 	local alpha = #hex >= 9 and tonumber(hex:sub(8, 9), 16) or 0xff
 	return alpha * 0x1000000 + rgb
@@ -583,24 +584,26 @@ function colors.kiwidesk_command(scheme)
 	return kiwi_shell(kiwi_pushes(scheme))
 end
 
--- "#RRGGBB" and "#rrggbbff" are one colour; "" is Automatic.
+-- "#RRGGBB", "rrggbb" and "#rrggbbff" are one colour; "" is Automatic.
 local function same_hex(a, b)
 	local function full(hex)
-		hex = (hex or ""):upper()
-		return #hex == 7 and hex .. "FF" or hex
+		hex = (hex or ""):upper():gsub("^#", "")
+		return #hex == 6 and hex .. "FF" or hex
 	end
 	return full(a) == full(b)
 end
 
 -- Whether KiwiDesk's live colours are the ones the active scheme
 -- sends: the echo of our own pick, which must not repaint the bar.
+-- A look holds no drag colours, so a path it lacks says nothing.
 function colors.kiwidesk_wears_active(live)
 	local path_of = {}
 	for _, entry in ipairs(kiwi_paths) do
 		path_of[entry[1]] = entry[2]
 	end
 	for _, push in ipairs(kiwi_pushes(colors)) do
-		if not same_hex(live[path_of[push[1]]], push[2]) then
+		local worn = live[path_of[push[1]]]
+		if worn and not same_hex(worn, push[2]) then
 			return false
 		end
 	end
