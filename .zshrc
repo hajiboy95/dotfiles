@@ -185,3 +185,7 @@ if command -v fortune >/dev/null 2>&1 &&
 	command -v lolcrab >/dev/null 2>&1; then
 	alias clear='clear && generate_quote'
 fi
+
+# rustup (Homebrew, keg-only) and cargo-installed tools
+export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
+export LANG=en_US.UTF-8
