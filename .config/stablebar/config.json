@@ -817,195 +817,235 @@
         },
         "children": [
           {
-            "type": "row",
+            "type": "column",
+            "alignment": "trailing",
             "style": {
-              "spacing": 3
+              "spacing": -2,
+              "fontSize": 9.5,
+              "iconSize": 7.5
             },
             "children": [
               {
-                "type": "symbol",
-                "name": "cpu",
+                "type": "row",
                 "style": {
-                  "foreground": "@token.accent",
-                  "width": 19
+                  "spacing": 3,
+                  "foreground": "@token.accent"
                 },
-                "alignment": "center"
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "CPU",
+                    "alignment": "leading",
+                    "style": {
+                      "foreground": "@token.textMuted",
+                      "width": 24
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "style": {
+                      "spacing": 1,
+                      "foreground": "@token.critical"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "style": {
+                      "spacing": 1,
+                      "foreground": "@token.warning"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.6
+                    },
+                    "hideWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "style": {
+                      "spacing": 1
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "hideWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.6
+                    }
+                  }
+                ]
               },
               {
                 "type": "row",
                 "style": {
-                  "spacing": 1,
-                  "foreground": "@token.critical"
+                  "spacing": 3,
+                  "foreground": "@token.spaceFocused"
                 },
                 "children": [
                   {
-                    "type": "field",
-                    "field": "sys.cpu",
-                    "transition": "none"
+                    "type": "text",
+                    "text": "GPU",
+                    "alignment": "leading",
+                    "style": {
+                      "foreground": "@token.textMuted",
+                      "width": 24
+                    }
                   },
                   {
-                    "type": "text",
-                    "text": "%",
+                    "type": "row",
                     "style": {
-                      "paddingTrailing": 0
+                      "spacing": 1,
+                      "foreground": "@token.critical"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.8
                     }
-                  }
-                ],
-                "showWhen": {
-                  "value": "sys.cpu",
-                  "above": 0.8
-                }
-              },
-              {
-                "type": "row",
-                "style": {
-                  "spacing": 1,
-                  "foreground": "@token.warning"
-                },
-                "children": [
-                  {
-                    "type": "field",
-                    "field": "sys.cpu",
-                    "transition": "none"
                   },
                   {
-                    "type": "text",
-                    "text": "%",
+                    "type": "row",
                     "style": {
-                      "paddingTrailing": 0
+                      "spacing": 1,
+                      "foreground": "@token.warning"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.6
+                    },
+                    "hideWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.8
                     }
-                  }
-                ],
-                "showWhen": {
-                  "value": "sys.cpu",
-                  "above": 0.6
-                },
-                "hideWhen": {
-                  "value": "sys.cpu",
-                  "above": 0.8
-                }
-              },
-              {
-                "type": "row",
-                "style": {
-                  "spacing": 1
-                },
-                "children": [
-                  {
-                    "type": "field",
-                    "field": "sys.cpu",
-                    "transition": "none"
                   },
                   {
-                    "type": "text",
-                    "text": "%",
+                    "type": "row",
                     "style": {
-                      "paddingTrailing": 0
+                      "spacing": 1
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "transition": "none",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 22
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 10
+                        },
+                        "alignment": "leading"
+                      }
+                    ],
+                    "hideWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.6
                     }
                   }
-                ],
-                "hideWhen": {
-                  "value": "sys.cpu",
-                  "above": 0.6
-                }
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "style": {
-              "spacing": 3
-            },
-            "children": [
-              {
-                "type": "text",
-                "text": "󰢮",
-                "style": {
-                  "fontName": "@token.iconFont",
-                  "fontWeight": "regular",
-                  "fontSize": 15,
-                  "foreground": "@token.spaceFocused",
-                  "width": 19
-                },
-                "alignment": "center"
-              },
-              {
-                "type": "row",
-                "style": {
-                  "spacing": 1,
-                  "foreground": "@token.critical"
-                },
-                "children": [
-                  {
-                    "type": "field",
-                    "field": "sys.gpu",
-                    "transition": "none"
-                  },
-                  {
-                    "type": "text",
-                    "text": "%",
-                    "style": {
-                      "paddingTrailing": 0
-                    }
-                  }
-                ],
-                "showWhen": {
-                  "value": "sys.gpu",
-                  "above": 0.8
-                }
-              },
-              {
-                "type": "row",
-                "style": {
-                  "spacing": 1,
-                  "foreground": "@token.warning"
-                },
-                "children": [
-                  {
-                    "type": "field",
-                    "field": "sys.gpu",
-                    "transition": "none"
-                  },
-                  {
-                    "type": "text",
-                    "text": "%",
-                    "style": {
-                      "paddingTrailing": 0
-                    }
-                  }
-                ],
-                "showWhen": {
-                  "value": "sys.gpu",
-                  "above": 0.6
-                },
-                "hideWhen": {
-                  "value": "sys.gpu",
-                  "above": 0.8
-                }
-              },
-              {
-                "type": "row",
-                "style": {
-                  "spacing": 1
-                },
-                "children": [
-                  {
-                    "type": "field",
-                    "field": "sys.gpu",
-                    "transition": "none"
-                  },
-                  {
-                    "type": "text",
-                    "text": "%",
-                    "style": {
-                      "paddingTrailing": 0
-                    }
-                  }
-                ],
-                "hideWhen": {
-                  "value": "sys.gpu",
-                  "above": 0.6
-                }
+                ]
               }
             ]
           },
