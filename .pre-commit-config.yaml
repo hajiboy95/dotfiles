@@ -24,7 +24,8 @@ repos:
     rev: v0.10.0.1
     hooks:
       - id: shellcheck
-        exclude: ^(\.zshrc|\.zshenv|\.zprofile|\.env_power\.zsh)$
+        # zsh scripts: shellcheck does not parse zsh
+        exclude: ^(\.zshrc|\.zshenv|\.zprofile|\.env_power\.zsh|\.config/stablebar/scripts/(pomodoro|spotify)\.sh)$
 
   - repo: https://github.com/JohnnyMorganz/StyLua
     rev: v2.4.1

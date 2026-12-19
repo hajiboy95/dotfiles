@@ -14,19 +14,24 @@ file wins and the row is what to fix.
 ## 1. Repo shape
 
 A fresh Mac becomes this desk with one `./setup.sh`: Homebrew and the
-`Brewfile`, zsh, Ghostty, SketchyBar and KiwiDesk, linked into `$HOME`
+`Brewfile`, zsh, Ghostty, StableBar and KiwiDesk, linked into `$HOME`
 with GNU Stow.
 
 | Path | What |
 |---|---|
 | `setup.sh`, `Brewfile` | Bootstrap and the app list |
 | `.zshrc`, `.zshenv`, `.zprofile`, `.env_power.zsh` | Shell |
-| `.config/sketchybar/` | The bar, in Lua (SbarLua) — see §3 |
+| `.config/stablebar/` | The menu bar (StableBar): `config.json` and `scripts/` — see §3 |
+| `.config/sketchybar/` | The previous bar, in Lua (SbarLua); kept for reference, not running |
 | `.config/KiwiDesk/init.lua` | KiwiDesk's optional Lua, a comments-only template; `gui.json` and `profiles/` stay local |
 | `.config/ghostty`, `starship.toml`, `direnv/` | Other tools |
 | `scripts/`, `bash_helpers/`, `notebook_cleaning/` | Repo-only helpers |
 
-SketchyBar layout: `init.lua` adds items in order; `globals.lua` sets
+StableBar layout: `config.json` is the whole bar; `scripts/` holds
+the helpers its widgets run (`follow-kiwidesk.py` is the look sync,
+which also writes Ghostty's `kiwidesk-colors`).
+
+SketchyBar layout (archived): `init.lua` adds items in order; `globals.lua` sets
 the globals (`SBAR`, `LOOK`/`COLORS`, `DEFAULT_ITEM`, `THEME`);
 `looks.lua` holds colour schemes; `helpers/shapes.lua` holds looks;
 `helpers/theme.lua` switches both live; `items/` holds one module per
@@ -63,6 +68,7 @@ bar item.
 
 | Rule | Loads for | One line |
 |---|---|---|
+| [stablebar.md](.claude/rules/stablebar.md) | `.config/stablebar/**` | StableBar 0.23.0's crash and clipping traps, the look sync as a session edit, validate-then-reload |
 | [sketchybar.md](.claude/rules/sketchybar.md) | `.config/sketchybar/**` | Sketchybar's real limits and this config's idioms: live theme switches, no `--reload`, colour-then-drawing order, popup rows |
 | [looks.md](.claude/rules/looks.md) | `looks.lua`, `helpers/shapes.lua`, `helpers/theme.lua` | A palette is colour only; a look is total, never touches edges, never alters a palette's character |
 
@@ -96,7 +102,13 @@ KiwiDesk — the tiling window manager this desk runs:
   bundled looks and palettes under
   `Sources/KiwiDeskCore/Resources/`
 
-SketchyBar:
+StableBar:
+
+- GitHub: <https://github.com/Seb-GRAF/StableBar> (config schema in
+  `stablebar.schema.json`, docs in `docs/`)
+- Live state: `StableBar --status`, `StableBar --query [id]`
+
+SketchyBar (archived config):
 
 - Docs: <https://felixkratz.github.io/SketchyBar/>
 - Lua API (SbarLua): <https://github.com/FelixKratz/SbarLua>

@@ -17,8 +17,8 @@ macos-titlebar-style = tabs
 
 # Colors
 theme = "Solarized Osaka Night"
-# Written by the sketchybar theme picker; loaded last, so it wins.
-config-file = ?sketchybar-colors
+# Written by StableBar's look sync (follow-kiwidesk.py); loaded last, so it wins.
+config-file = ?kiwidesk-colors
 
 # Mouse
 mouse-hide-while-typing = true

@@ -8,6 +8,7 @@
 
 # Exceptions
 !.config/sketchybar/
+!.config/stablebar/
 !.config/ghostty
 !.config/starship.toml
 !.config/direnv/
@@ -20,5 +21,8 @@
 # Picked theme state (sketchybar theme picker): per machine
 .config/sketchybar/helpers/active_theme.txt
 .config/sketchybar/helpers/active_look.txt
-# Ghostty colours written by the theme picker: per machine
+# Ghostty colours written by StableBar's look sync: per machine
+.config/ghostty/kiwidesk-colors
 .config/ghostty/sketchybar-colors
+# StableBar store packages: installed from the app, not tracked
+.config/stablebar/packages/

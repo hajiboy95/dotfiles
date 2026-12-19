@@ -1,0 +1,2078 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "workspaceSource": "kiwidesk",
+  "tokens": {
+    "surface": "#1A1A2EA5",
+    "surfacePopup": "#1A1A2EFF",
+    "hairline": "#E8EAF659",
+    "text": "#E8EAF6",
+    "textDim": "#E8EAF680",
+    "textMuted": "#E8EAF699",
+    "track": "#E8EAF640",
+    "textWash": "#E8EAF626",
+    "surfaceRaised": "#E8EAF626",
+    "accent": "#B38ED9",
+    "accentText": "#FFFFFF",
+    "hoverFill": "#5E5CE680",
+    "spaceFocused": "#B38ED9",
+    "spaceVisible": "#B38ED966",
+    "warning": "#FF9F0A",
+    "critical": "#FF453A",
+    "font": "Hack Nerd Font",
+    "fontWeight": "regular",
+    "iconFont": "Hack Nerd Font",
+    "fontSize": 13.5
+  },
+  "bar": {
+    "height": 32,
+    "position": "top",
+    "background": "#00000000",
+    "inset": 6,
+    "spacing": 8,
+    "popupOffset": 6,
+    "motion": "smooth",
+    "inlineHoverControls": false
+  },
+  "defaults": {
+    "background": null,
+    "borderWidth": 0,
+    "hoverBackground": "@token.textWash",
+    "shadowColor": "#00000000",
+    "foreground": "@token.text",
+    "accent": "@token.accent",
+    "accentText": "@token.accentText",
+    "fontName": "@token.font",
+    "fontSize": "@token.fontSize",
+    "fontWeight": "@token.fontWeight",
+    "iconSize": 14,
+    "paddingHorizontal": 7,
+    "paddingVertical": 0,
+    "spacing": 5,
+    "cornerRadius": 13,
+    "appIcons": "color",
+    "states": {
+      "warning": {
+        "foreground": "@token.warning"
+      },
+      "critical": {
+        "foreground": "@token.critical"
+      },
+      "active": {
+        "foreground": "@token.accent"
+      },
+      "muted": {
+        "foreground": "@token.textDim"
+      }
+    }
+  },
+  "groupDefaults": {
+    "background": "@token.surface",
+    "borderColor": "@token.hairline",
+    "borderWidth": 0,
+    "cornerRadius": 15,
+    "paddingHorizontal": 3,
+    "paddingVertical": 0,
+    "spacing": 0
+  },
+  "popupDefaults": {
+    "background": "@token.surfacePopup",
+    "borderColor": "@token.hairline",
+    "borderWidth": 1,
+    "cornerRadius": 15,
+    "foreground": "@token.text",
+    "accent": "@token.accent",
+    "fontName": "@token.font",
+    "fontWeight": "@token.fontWeight",
+    "paddingHorizontal": 14,
+    "paddingVertical": 12,
+    "spacing": 10
+  },
+  "workspaceDefaults": {
+    "indicator": "underline",
+    "indicatorStyle": {
+      "height": 2,
+      "background": "@token.spaceFocused",
+      "cornerRadius": 1,
+      "states": {
+        "visible": {
+          "background": "@token.spaceVisible"
+        }
+      }
+    },
+    "style": {
+      "foreground": "@token.textDim",
+      "paddingHorizontal": 6,
+      "spacing": 4,
+      "states": {
+        "focused": {
+          "foreground": "@token.spaceFocused"
+        },
+        "visible": {
+          "foreground": "@token.text"
+        }
+      }
+    },
+    "appStyle": {
+      "width": 16,
+      "height": 16
+    },
+    "focusedWindowStyle": {
+      "background": "@token.textWash",
+      "cornerRadius": 4
+    }
+  },
+  "groups": {
+    "menus": {
+      "name": "Menus"
+    },
+    "resources": {
+      "name": "Resources"
+    },
+    "network": {
+      "name": "Network"
+    },
+    "media": {
+      "name": "Spotify"
+    },
+    "status": {
+      "name": "Status"
+    }
+  },
+  "providers": {
+    "sys": {
+      "type": "system",
+      "interval": 2
+    },
+    "net": {
+      "type": "network",
+      "interval": 2,
+      "units": "bits"
+    },
+    "hist": {
+      "type": "stream",
+      "command": "\"$CONFIG_DIR/scripts/history.py\"",
+      "interval": 5,
+      "whenVisible": true
+    },
+    "res": {
+      "type": "merge",
+      "providers": [
+        "sys",
+        "hist"
+      ]
+    },
+    "np": {
+      "type": "nowPlaying"
+    },
+    "spvol": {
+      "type": "command",
+      "command": "\"$CONFIG_DIR/scripts/spotify.sh\" volume",
+      "interval": 300,
+      "timeout": 5,
+      "whenVisible": true
+    },
+    "spotify": {
+      "type": "merge",
+      "providers": [
+        "np",
+        "spvol"
+      ]
+    },
+    "meetings": {
+      "type": "calendar",
+      "lookahead": 1,
+      "soon": 30,
+      "now": 5
+    },
+    "bluetooth": {
+      "type": "bluetooth",
+      "interval": 30
+    },
+    "netres": {
+      "type": "merge",
+      "providers": [
+        "net",
+        "hist"
+      ]
+    },
+    "look": {
+      "type": "stream",
+      "command": "\"$CONFIG_DIR/scripts/follow-kiwidesk.py\" --stream",
+      "interval": 5
+    }
+  },
+  "popups": {
+    "resources": {
+      "alignment": "leading",
+      "style": {
+        "width": 250
+      },
+      "layout": {
+        "type": "column",
+        "style": {
+          "spacing": 8
+        },
+        "children": [
+          {
+            "type": "row",
+            "style": {
+              "spacing": 8
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "CPU",
+                "style": {
+                  "width": 70,
+                  "foreground": "@token.textMuted"
+                }
+              },
+              {
+                "type": "graph",
+                "source": "sys.cpu",
+                "height": 18,
+                "lineWidth": 1.5,
+                "style": {
+                  "foreground": "@token.accent",
+                  "accent": "@token.accent"
+                }
+              },
+              {
+                "type": "row",
+                "alignment": "trailing",
+                "style": {
+                  "width": 46
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.critical"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.warning"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.6
+                    },
+                    "hideWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.cpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "hideWhen": {
+                      "value": "sys.cpu",
+                      "above": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 8
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "GPU",
+                "style": {
+                  "width": 70,
+                  "foreground": "@token.textMuted"
+                }
+              },
+              {
+                "type": "graph",
+                "source": "hist.gpu",
+                "height": 18,
+                "lineWidth": 1.5,
+                "style": {
+                  "foreground": "@token.spaceFocused",
+                  "accent": "@token.spaceFocused"
+                }
+              },
+              {
+                "type": "row",
+                "alignment": "trailing",
+                "style": {
+                  "width": 46
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.critical"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.warning"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.6
+                    },
+                    "hideWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.gpu",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "hideWhen": {
+                      "value": "sys.gpu",
+                      "above": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 8
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Memory",
+                "style": {
+                  "width": 70,
+                  "foreground": "@token.textMuted"
+                }
+              },
+              {
+                "type": "graph",
+                "source": "sys.memory",
+                "height": 18,
+                "lineWidth": 1.5,
+                "style": {
+                  "foreground": "@token.text",
+                  "accent": "@token.text"
+                }
+              },
+              {
+                "type": "row",
+                "alignment": "trailing",
+                "style": {
+                  "width": 46
+                },
+                "children": [
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.critical"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.memory",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.memory",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46,
+                      "foreground": "@token.warning"
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.memory",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "showWhen": {
+                      "value": "sys.memory",
+                      "above": 0.6
+                    },
+                    "hideWhen": {
+                      "value": "sys.memory",
+                      "above": 0.8
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "alignment": "trailing",
+                    "style": {
+                      "spacing": 1,
+                      "width": 46
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "sys.memory",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 32
+                        },
+                        "transition": "none"
+                      },
+                      {
+                        "type": "text",
+                        "text": "%",
+                        "style": {
+                          "width": 13
+                        }
+                      }
+                    ],
+                    "hideWhen": {
+                      "value": "sys.memory",
+                      "above": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "row",
+            "alignment": "center",
+            "onClick": "open -a 'Activity Monitor'",
+            "style": {
+              "background": "@token.textWash",
+              "cornerRadius": 8,
+              "paddingVertical": 5,
+              "paddingHorizontal": 10,
+              "states": {
+                "hover": {
+                  "background": "@token.track"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Activity Monitor",
+                "alignment": "center"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "network": {
+      "alignment": "leading",
+      "style": {
+        "width": 290
+      },
+      "layout": {
+        "type": "column",
+        "style": {
+          "spacing": 8
+        },
+        "children": [
+          {
+            "type": "row",
+            "style": {
+              "spacing": 8
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Upload",
+                "style": {
+                  "width": 70,
+                  "foreground": "@token.textMuted"
+                }
+              },
+              {
+                "type": "graph",
+                "source": "hist.up",
+                "height": 18,
+                "lineWidth": 1.5,
+                "style": {
+                  "foreground": "@token.spaceFocused",
+                  "accent": "@token.spaceFocused"
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.uploadRate",
+                "alignment": "trailing",
+                "style": {
+                  "width": 92
+                },
+                "transition": "none"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 8
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Download",
+                "style": {
+                  "width": 70,
+                  "foreground": "@token.textMuted"
+                }
+              },
+              {
+                "type": "graph",
+                "source": "hist.down",
+                "height": 18,
+                "lineWidth": 1.5,
+                "style": {
+                  "foreground": "@token.accent",
+                  "accent": "@token.accent"
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.downloadRate",
+                "alignment": "trailing",
+                "style": {
+                  "width": 92
+                },
+                "transition": "none"
+              }
+            ]
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "row",
+            "alignment": "center",
+            "onClick": "open 'x-apple.systempreferences:com.apple.Network-Settings.extension'",
+            "style": {
+              "background": "@token.textWash",
+              "cornerRadius": 8,
+              "paddingVertical": 5,
+              "paddingHorizontal": 10,
+              "states": {
+                "hover": {
+                  "background": "@token.track"
+                }
+              }
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "Network Settings",
+                "alignment": "center"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "widgets": [
+    {
+      "id": "apple",
+      "type": "appleMenu",
+      "position": "left",
+      "group": "menus",
+      "style": {
+        "hoverBackground": "#00000000",
+        "states": {
+          "hover": {
+            "background": "#00000000"
+          }
+        },
+        "iconSize": 14,
+        "paddingLeading": 9,
+        "paddingTrailing": 1,
+        "height": 28
+      },
+      "layout": {
+        "type": "symbol",
+        "name": "apple.logo",
+        "style": {
+          "foreground": "@token.textDim",
+          "offsetY": -1,
+          "states": {
+            "hover": {
+              "foreground": "@token.accent"
+            }
+          }
+        }
+      },
+      "transition": "none"
+    },
+    {
+      "id": "menus",
+      "type": "appMenu",
+      "position": "left",
+      "group": "menus",
+      "expandOnHover": true,
+      "displayMode": "name",
+      "style": {
+        "hoverBackground": "#00000000",
+        "states": {
+          "hover": {
+            "background": "#00000000"
+          }
+        },
+        "foreground": "@token.textDim",
+        "paddingLeading": 0,
+        "paddingTrailing": 2,
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "resources",
+      "type": "provider",
+      "provider": "res",
+      "position": "left",
+      "group": "resources",
+      "popupName": "resources",
+      "style": {
+        "height": 28
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 10
+        },
+        "children": [
+          {
+            "type": "row",
+            "style": {
+              "spacing": 3
+            },
+            "children": [
+              {
+                "type": "symbol",
+                "name": "cpu",
+                "style": {
+                  "foreground": "@token.accent",
+                  "width": 19
+                },
+                "alignment": "center"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.critical"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.cpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.cpu",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.warning"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.cpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.cpu",
+                  "above": 0.6
+                },
+                "hideWhen": {
+                  "value": "sys.cpu",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.cpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "hideWhen": {
+                  "value": "sys.cpu",
+                  "above": 0.6
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 3
+            },
+            "children": [
+              {
+                "type": "text",
+                "text": "󰢮",
+                "style": {
+                  "fontName": "@token.iconFont",
+                  "fontWeight": "regular",
+                  "fontSize": 15,
+                  "foreground": "@token.spaceFocused",
+                  "width": 19
+                },
+                "alignment": "center"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.critical"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.gpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.gpu",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.warning"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.gpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.gpu",
+                  "above": 0.6
+                },
+                "hideWhen": {
+                  "value": "sys.gpu",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.gpu",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "hideWhen": {
+                  "value": "sys.gpu",
+                  "above": 0.6
+                }
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 3
+            },
+            "children": [
+              {
+                "type": "symbol",
+                "name": "memorychip",
+                "style": {
+                  "foreground": "@token.text",
+                  "width": 19
+                },
+                "alignment": "center"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.critical"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.memory",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.memory",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1,
+                  "foreground": "@token.warning"
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.memory",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "showWhen": {
+                  "value": "sys.memory",
+                  "above": 0.6
+                },
+                "hideWhen": {
+                  "value": "sys.memory",
+                  "above": 0.8
+                }
+              },
+              {
+                "type": "row",
+                "style": {
+                  "spacing": 1
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "sys.memory",
+                    "transition": "none"
+                  },
+                  {
+                    "type": "text",
+                    "text": "%",
+                    "style": {
+                      "paddingTrailing": 0
+                    }
+                  }
+                ],
+                "hideWhen": {
+                  "value": "sys.memory",
+                  "above": 0.6
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transition": "none"
+    },
+    {
+      "id": "network",
+      "type": "provider",
+      "provider": "netres",
+      "position": "left",
+      "group": "network",
+      "popupName": "network",
+      "style": {
+        "paddingHorizontal": 6,
+        "height": 28
+      },
+      "layout": {
+        "type": "column",
+        "alignment": "trailing",
+        "style": {
+          "spacing": -2,
+          "fontSize": 9.5,
+          "iconSize": 7.5
+        },
+        "children": [
+          {
+            "type": "row",
+            "style": {
+              "spacing": 2
+            },
+            "children": [
+              {
+                "type": "symbol",
+                "name": "arrow.up",
+                "alignment": "center",
+                "style": {
+                  "foreground": "@token.spaceFocused",
+                  "width": 9
+                },
+                "showWhen": {
+                  "value": "net.upload",
+                  "above": 1
+                }
+              },
+              {
+                "type": "symbol",
+                "name": "arrow.up",
+                "alignment": "center",
+                "style": {
+                  "foreground": "@token.textDim",
+                  "width": 9
+                },
+                "hideWhen": {
+                  "value": "net.upload",
+                  "above": 1
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.uploadRate",
+                "alignment": "trailing",
+                "style": {
+                  "width": 52
+                },
+                "transition": "none"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 2
+            },
+            "children": [
+              {
+                "type": "symbol",
+                "name": "arrow.down",
+                "alignment": "center",
+                "style": {
+                  "foreground": "@token.accent",
+                  "width": 9
+                },
+                "showWhen": {
+                  "value": "net.download",
+                  "above": 1
+                }
+              },
+              {
+                "type": "symbol",
+                "name": "arrow.down",
+                "alignment": "center",
+                "style": {
+                  "foreground": "@token.textDim",
+                  "width": 9
+                },
+                "hideWhen": {
+                  "value": "net.download",
+                  "above": 1
+                }
+              },
+              {
+                "type": "field",
+                "field": "net.downloadRate",
+                "alignment": "trailing",
+                "style": {
+                  "width": 52
+                },
+                "transition": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "transition": "none"
+    },
+    {
+      "id": "spotify",
+      "type": "provider",
+      "provider": "spotify",
+      "position": "right",
+      "group": "media",
+      "style": {
+        "foreground": "@token.textDim",
+        "states": {
+          "active": {
+            "foreground": "@token.accent"
+          }
+        },
+        "paddingHorizontal": 9,
+        "height": 28
+      },
+      "rules": [
+        {
+          "when": {
+            "field": "np.playing",
+            "equals": "1"
+          },
+          "state": "active"
+        }
+      ],
+      "actions": {
+        "rightClick": "\"$CONFIG_DIR/scripts/spotify.sh\" control next"
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 5
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": ":spotify:",
+            "style": {
+              "fontName": "sketchybar-app-font",
+              "fontSize": 16
+            }
+          },
+          {
+            "type": "field",
+            "field": "np.line",
+            "style": {
+              "maxWidth": 260
+            },
+            "showWhen": {
+              "field": "np.app",
+              "equals": "com.spotify.client"
+            },
+            "transition": "none"
+          }
+        ]
+      },
+      "popup": {
+        "alignment": "center",
+        "dismissOnAction": false,
+        "onOpen": "true",
+        "style": {
+          "width": 330,
+          "foreground": "@token.text"
+        },
+        "layout": {
+          "type": "column",
+          "style": {
+            "spacing": 12
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "Nothing playing in Spotify",
+              "style": {
+                "foreground": "@token.textDim"
+              },
+              "hideWhen": {
+                "field": "np.app",
+                "equals": "com.spotify.client"
+              }
+            },
+            {
+              "type": "row",
+              "style": {
+                "spacing": 12
+              },
+              "showWhen": {
+                "field": "np.app",
+                "equals": "com.spotify.client"
+              },
+              "children": [
+                {
+                  "type": "image",
+                  "source": "np.artwork",
+                  "fit": "fill",
+                  "onClick": "\"$CONFIG_DIR/scripts/spotify.sh\" open-track",
+                  "style": {
+                    "width": 72,
+                    "height": 72,
+                    "cornerRadius": 8,
+                    "states": {
+                      "hover": {
+                        "opacity": 0.85
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "column",
+                  "style": {
+                    "spacing": 3
+                  },
+                  "children": [
+                    {
+                      "type": "field",
+                      "field": "np.title",
+                      "style": {
+                        "fontSize": 14,
+                        "fontWeight": "bold"
+                      },
+                      "transition": "none"
+                    },
+                    {
+                      "type": "field",
+                      "field": "np.artist",
+                      "style": {
+                        "foreground": "@token.textDim",
+                        "fontSize": 12.5
+                      },
+                      "transition": "none"
+                    },
+                    {
+                      "type": "progress",
+                      "source": "np.progress",
+                      "height": 4,
+                      "style": {
+                        "accent": "@token.accent",
+                        "background": "@token.track",
+                        "cornerRadius": 2
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "fontSize": 10.5,
+                        "foreground": "@token.textDim"
+                      },
+                      "children": [
+                        {
+                          "type": "field",
+                          "field": "np.elapsed",
+                          "alignment": "leading",
+                          "transition": "none"
+                        },
+                        {
+                          "type": "field",
+                          "field": "np.duration",
+                          "alignment": "trailing",
+                          "transition": "none"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "style": {
+                "spacing": 8
+              },
+              "showWhen": {
+                "field": "np.app",
+                "equals": "com.spotify.client"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "source": "spvol.speaker",
+                  "alignment": "center",
+                  "onClick": "\"$CONFIG_DIR/scripts/spotify.sh\" toggle-mute",
+                  "style": {
+                    "foreground": "@token.textDim",
+                    "width": 20,
+                    "iconSize": 13,
+                    "states": {
+                      "hover": {
+                        "foreground": "@token.text"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "slider",
+                  "title": "Spotify volume",
+                  "source": "spvol.volume",
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "filled": true,
+                  "onChange": "\"$CONFIG_DIR/scripts/spotify.sh\" set \"$VALUE\"",
+                  "style": {
+                    "accent": "@token.accent",
+                    "background": "@token.track",
+                    "cornerRadius": 2.5,
+                    "height": 5
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "alignment": "center",
+              "style": {
+                "spacing": 18
+              },
+              "showWhen": {
+                "field": "np.app",
+                "equals": "com.spotify.client"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "alignment": "center",
+                  "onClick": "\"$CONFIG_DIR/scripts/spotify.sh\" control previous",
+                  "style": {
+                    "iconSize": 15,
+                    "width": 40,
+                    "states": {
+                      "hover": {
+                        "foreground": "@token.accent"
+                      }
+                    }
+                  },
+                  "name": "backward.fill"
+                },
+                {
+                  "type": "symbol",
+                  "alignment": "center",
+                  "onClick": "\"$CONFIG_DIR/scripts/spotify.sh\" control playpause",
+                  "style": {
+                    "iconSize": 22,
+                    "width": 40,
+                    "states": {
+                      "hover": {
+                        "foreground": "@token.accent"
+                      }
+                    }
+                  },
+                  "source": "np.control"
+                },
+                {
+                  "type": "symbol",
+                  "alignment": "center",
+                  "onClick": "\"$CONFIG_DIR/scripts/spotify.sh\" control next",
+                  "style": {
+                    "iconSize": 15,
+                    "width": 40,
+                    "states": {
+                      "hover": {
+                        "foreground": "@token.accent"
+                      }
+                    }
+                  },
+                  "name": "forward.fill"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "transition": "none"
+    },
+    {
+      "id": "pomodoro",
+      "type": "script",
+      "command": "\"$CONFIG_DIR/scripts/pomodoro.sh\" status",
+      "interval": 60,
+      "position": "right",
+      "group": "status",
+      "transition": "none",
+      "style": {
+        "height": 28
+      },
+      "actions": {
+        "rightClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" toggle"
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "symbol",
+            "name": "timer"
+          },
+          {
+            "type": "field",
+            "field": "remaining",
+            "hideWhenEmpty": "remaining",
+            "transition": "none"
+          }
+        ]
+      },
+      "popup": {
+        "alignment": "trailing",
+        "style": {
+          "width": 200,
+          "spacing": 2
+        },
+        "layout": {
+          "type": "column",
+          "style": {
+            "spacing": 2
+          },
+          "children": [
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" start 300",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "5 Minutes"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" start 600",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "10 Minutes"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" start 1500",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "25 Minutes"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" start 2700",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "45 Minutes"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/pomodoro.sh\" stop",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Stop"
+                }
+              ],
+              "showWhen": {
+                "field": "running",
+                "equals": "1"
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "input",
+              "title": "Custom",
+              "placeholder": "MM:SS or minutes",
+              "onSubmit": "\"$CONFIG_DIR/scripts/pomodoro.sh\" custom \"$VALUE\""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tailscale",
+      "type": "script",
+      "command": "\"$CONFIG_DIR/scripts/tailscale.py\" status",
+      "interval": 15,
+      "position": "right",
+      "group": "status",
+      "transition": "none",
+      "style": {
+        "paddingTrailing": 4,
+        "height": 28
+      },
+      "events": [
+        "wake"
+      ],
+      "actions": {
+        "rightClick": "\"$CONFIG_DIR/scripts/tailscale.py\" toggle"
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 8
+        },
+        "children": [
+          {
+            "type": "text",
+            "text": ":tailscale:",
+            "alignment": "center",
+            "style": {
+              "fontName": "sketchybar-app-font",
+              "fontSize": 14,
+              "offsetX": 3.5,
+              "offsetY": 1
+            }
+          },
+          {
+            "type": "field",
+            "field": "exit",
+            "hideWhenEmpty": "exit",
+            "transition": "none",
+            "style": {
+              "foreground": "@token.accent"
+            }
+          }
+        ]
+      },
+      "popup": {
+        "alignment": "trailing",
+        "style": {
+          "width": 220,
+          "spacing": 2
+        },
+        "layout": {
+          "type": "column",
+          "style": {
+            "spacing": 2
+          },
+          "children": [
+            {
+              "type": "row",
+              "onClick": "\"$CONFIG_DIR/scripts/tailscale.py\" toggle",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "field",
+                  "field": "toggleTitle",
+                  "transition": "none"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "open -a Tailscale",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 4,
+                "cornerRadius": 7,
+                "states": {
+                  "hover": {
+                    "background": "@token.textWash"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Open Tailscale…"
+                }
+              ]
+            },
+            {
+              "type": "field",
+              "field": "exitHeader",
+              "hideWhenEmpty": "exitHeader",
+              "transition": "none",
+              "style": {
+                "foreground": "@token.textDim",
+                "fontSize": 10.5,
+                "paddingHorizontal": 8,
+                "paddingTop": 6
+              }
+            },
+            {
+              "type": "list",
+              "source": "nodes",
+              "style": {
+                "spacing": 2
+              },
+              "row": {
+                "type": "row",
+                "onClickField": "command",
+                "style": {
+                  "paddingHorizontal": 8,
+                  "paddingVertical": 4,
+                  "cornerRadius": 7,
+                  "states": {
+                    "hover": {
+                      "background": "@token.textWash"
+                    }
+                  },
+                  "spacing": 4
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "tick",
+                    "transition": "none",
+                    "style": {
+                      "width": 14
+                    }
+                  },
+                  {
+                    "type": "field",
+                    "field": "host",
+                    "transition": "none",
+                    "showWhen": {
+                      "field": "online",
+                      "equals": "1"
+                    }
+                  },
+                  {
+                    "type": "field",
+                    "field": "host",
+                    "transition": "none",
+                    "hideWhen": {
+                      "field": "online",
+                      "equals": "1"
+                    },
+                    "style": {
+                      "foreground": "@token.textDim"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "volume",
+      "type": "audio",
+      "position": "right",
+      "group": "status",
+      "details": true,
+      "style": {
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "devices",
+      "type": "provider",
+      "provider": "bluetooth",
+      "position": "right",
+      "group": "status",
+      "open": "x-apple.systempreferences:com.apple.BluetoothSettings",
+      "rules": [
+        {
+          "when": {
+            "value": "lowestBattery",
+            "below": 0.2
+          },
+          "state": "critical"
+        }
+      ],
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "list",
+            "source": "devices",
+            "orientation": "horizontal",
+            "style": {
+              "spacing": 4
+            },
+            "row": {
+              "type": "symbol",
+              "source": "icon"
+            }
+          },
+          {
+            "type": "field",
+            "field": "summary",
+            "showWhen": {
+              "value": "lowestBattery",
+              "below": 0.2
+            },
+            "transition": "none"
+          }
+        ]
+      },
+      "style": {
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "position": "right",
+      "group": "status",
+      "rules": [
+        {
+          "when": {
+            "field": "state",
+            "equals": "charging"
+          },
+          "state": "active"
+        },
+        {
+          "when": {
+            "value": "percent",
+            "below": 0.1
+          },
+          "state": "critical"
+        },
+        {
+          "when": {
+            "value": "percent",
+            "below": 0.3
+          },
+          "state": "warning"
+        }
+      ],
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "battery",
+            "style": {
+              "iconSize": 15
+            }
+          },
+          {
+            "type": "row",
+            "style": {
+              "spacing": 0
+            },
+            "showWhen": {
+              "value": "percent",
+              "below": 0.3
+            },
+            "hideWhen": {
+              "field": "state",
+              "equals": "charging"
+            },
+            "children": [
+              {
+                "type": "field",
+                "field": "percent",
+                "transition": "none"
+              },
+              {
+                "type": "text",
+                "text": "%"
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "control-center",
+      "type": "controlCenter",
+      "position": "right",
+      "group": "status",
+      "style": {
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "next-event",
+      "type": "provider",
+      "provider": "meetings",
+      "position": "right",
+      "group": "status",
+      "open": "com.apple.iCal",
+      "rules": [
+        {
+          "when": {
+            "field": "phase",
+            "equals": "now"
+          },
+          "state": "warning"
+        }
+      ],
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "showWhen": [
+          {
+            "field": "phase",
+            "equals": "soon"
+          },
+          {
+            "field": "phase",
+            "equals": "now"
+          }
+        ],
+        "children": [
+          {
+            "type": "text",
+            "text": "󰃭",
+            "style": {
+              "fontName": "@token.iconFont",
+              "fontWeight": "regular"
+            }
+          },
+          {
+            "type": "field",
+            "field": "countdown",
+            "transition": "none"
+          },
+          {
+            "type": "text",
+            "text": "·"
+          },
+          {
+            "type": "field",
+            "field": "title",
+            "style": {
+              "maxWidth": 170
+            },
+            "transition": "none"
+          }
+        ]
+      },
+      "style": {
+        "height": 28
+      },
+      "transition": "none"
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "group": "status",
+      "format": "EEE MMM dd  HH:mm",
+      "details": true,
+      "layout": {
+        "type": "column",
+        "alignment": "trailing",
+        "style": {
+          "spacing": -3
+        },
+        "children": [
+          {
+            "type": "field",
+            "field": "time",
+            "alignment": "trailing",
+            "style": {
+              "fontSize": 11.5
+            },
+            "transition": "none"
+          },
+          {
+            "type": "field",
+            "field": "date",
+            "alignment": "trailing",
+            "style": {
+              "fontSize": 9.5,
+              "foreground": "@token.text"
+            },
+            "transition": "none"
+          }
+        ]
+      },
+      "style": {
+        "height": 28,
+        "paddingHorizontal": 9
+      },
+      "transition": "none"
+    },
+    {
+      "id": "look-sync",
+      "type": "provider",
+      "provider": "look",
+      "position": "right"
+    }
+  ]
+}
