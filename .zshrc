@@ -11,22 +11,13 @@ if [[ -n "$ANTIGRAVITY_AGENT" ]]; then
     # shellcheck disable=SC2034
     chpwd_functions=()
 
-    # Ensure agent has full power (NVM, etc.)
-    # shellcheck disable=SC1091
-    [ -f "$HOME/.env_power.zsh" ] && source "$HOME/.env_power.zsh"
-
     return
 fi
 
 ### 🛠️ Zsh Configuration
 
-# 1. Automatically remove duplicates from these arrays
-# shellcheck disable=SC2034
-typeset -U path PATH fpath FPATH
-
-
-### 🐳 Docker CLI Completions
-fpath=("$HOME/.docker/completions" "${fpath[@]}")
+typeset -U fpath FPATH
+fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
 # Initialize completions ONCE for everything (Docker, Git, Zsh, etc.)
 # compinit's security scan walks every fpath entry on each shell start. Do the
@@ -134,15 +125,9 @@ if command -v starship >/dev/null 2>&1; then
 fi
 
 # 5. Syntax Highlighting
-# Ask Homebrew exactly where the file is so it never breaks
-if command -v brew >/dev/null 2>&1; then
-    syntax_path="$(brew --prefix zsh-syntax-highlighting)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
-    if [ -f "$syntax_path" ]; then
-        # shellcheck disable=SC1090
-        source "$syntax_path"
-    fi
-fi
+syntax_path="$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -f $syntax_path ]] && source "$syntax_path"
+unset syntax_path
 
 # ==========================================
 # 🖼️ STARTUP EYE CANDY
@@ -185,7 +170,3 @@ if command -v fortune >/dev/null 2>&1 &&
 	command -v lolcrab >/dev/null 2>&1; then
 	alias clear='clear && generate_quote'
 fi
-
-# rustup (Homebrew, keg-only) and cargo-installed tools
-export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
-export LANG=en_US.UTF-8

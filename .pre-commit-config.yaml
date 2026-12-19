@@ -24,7 +24,7 @@ repos:
     rev: v0.10.0.1
     hooks:
       - id: shellcheck
-        exclude: ^(\.zshrc|\.zshenv|\.env_power\.zsh)$
+        exclude: ^(\.zshrc|\.zshenv|\.zprofile|\.env_power\.zsh)$
 
   - repo: https://github.com/JohnnyMorganz/StyLua
     rev: v2.4.1
