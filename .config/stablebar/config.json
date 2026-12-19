@@ -829,7 +829,7 @@
                 "type": "row",
                 "style": {
                   "spacing": 3,
-                  "foreground": "@token.accent"
+                  "foreground": "@token.text"
                 },
                 "children": [
                   {
@@ -940,7 +940,7 @@
                 "type": "row",
                 "style": {
                   "spacing": 3,
-                  "foreground": "@token.spaceFocused"
+                  "foreground": "@token.text"
                 },
                 "children": [
                   {
@@ -1059,7 +1059,7 @@
                 "type": "symbol",
                 "name": "memorychip",
                 "style": {
-                  "foreground": "@token.text",
+                  "foreground": "@token.textMuted",
                   "width": 19
                 },
                 "alignment": "center"
