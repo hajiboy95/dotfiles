@@ -14,9 +14,10 @@ shelf fill darkened, accent lightened, as SketchyBar's looks.lua did)
 and reloads a running Ghostty with SIGUSR2.
 
 Shape: background_fit "full" draws one strip (bar.style) and clears
-the group pills; "hug" draws a pill per group. corner_roundness (%),
-outer_margin (bar inset, at least EDGE_CLEAR; pills keep a fixed 8 pt
-gap), border /
+the group pills and their spacing and padding, so every item sits the
+widgets' own padding apart; "hug" draws a pill per group.
+corner_roundness (%), outer_margin (bar inset, at least EDGE_CLEAR;
+pills keep a fixed 8 pt gap), border /
 border_width (strip or pill outline) and liquid_glass map onto
 bar/groupDefaults.
 thickness is not mapped: the bar stays 32 pt (the notch) and every
@@ -245,7 +246,8 @@ def shape_for(look):
             "marginHorizontal": margin,
             "marginVertical": vertical,
             "inset": EDGE_CLEAR,
-            "spacing": PILL_GAP,
+            # one strip: a group boundary gaps like items inside a group
+            "spacing": 0,
             "style": {
                 "background": "@token.surface",
                 "cornerRadius": round(roundness * strip / 2, 1),
@@ -254,7 +256,7 @@ def shape_for(look):
                 "borderEdges": "all",
             },
         }
-        groups = {"background": clear, "borderWidth": 0, "paddingHorizontal": 3}
+        groups = {"background": clear, "borderWidth": 0, "paddingHorizontal": 0}
     else:
         bar = {
             "marginHorizontal": 0,
