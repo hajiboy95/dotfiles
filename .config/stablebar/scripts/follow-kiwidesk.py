@@ -31,6 +31,8 @@ Colour mapping (kiwishelf.* unless named; +NN = alpha):
   spaceFocused space_bar.focused_item_color, spaceVisible +66;
   font font_family (System -> system, empty -> Hack Nerd Font);
   fontWeight font_weight. warning, critical, iconFont stay fixed.
+  rateWidth, valueWidth, labelWidth, percentWidth: COLUMNS measured
+  in that font with CoreText (text_width.py).
 An empty KiwiDesk colour
 (Automatic) keeps the token's current value. No --persist: StableBar
 keeps session edits across --reload, and the stream re-applies at
@@ -38,10 +40,14 @@ every StableBar start.
 """
 
 import json
+import math
 import os
 import signal
 import subprocess
 import sys
+
+sys.dont_write_bytecode = True  # no __pycache__ beside a stowed script
+from text_width import width_of  # noqa: E402
 
 STABLEBAR = os.environ.get(
     "STABLEBAR", "/Applications/StableBar.app/Contents/MacOS/StableBar"
@@ -59,6 +65,18 @@ PILL_HEIGHT = 28  # 2 pt clear of the screen top and bottom
 # corners clip anything closer
 EDGE_CLEAR = 10
 PILL_GAP = 8  # fixed, not the look's item_gap (owner 2026-12-19)
+# Fixed text columns in the two-line widgets (network, CPU/GPU), sized
+# to the look's font: token -> texts ("#" = the font's widest digit).
+# SLACK covers StableBar drawing text wider than CoreText's advance:
+# Apple Chancery's "100" clipped at advance + 2.1 pt, fit at + 3.1.
+COLUMN_FONT_SIZE = 9.5
+COLUMN_SLACK = 3.5
+COLUMNS = {
+    "rateWidth": ["### bit/s", "### kbit/s", "### Mbit/s", "### Gbit/s"],
+    "valueWidth": ["100"],
+    "labelWidth": ["CPU", "GPU"],
+    "percentWidth": ["%"],
+}
 # KiwiDesk family names StableBar's fonts can't resolve.
 FONT_NAMES = {"System": "system", "System Monospaced": "Menlo"}
 
@@ -130,7 +148,20 @@ def tokens_for(look):
     family = family.strip() if isinstance(family, str) else ""
     tokens["font"] = FONT_NAMES.get(family, family) or FONT_FALLBACK
     tokens["fontWeight"] = weight_name(style.get("kiwishelf.font_weight"))
+    tokens.update(column_widths(tokens["font"], tokens["fontWeight"]))
     return tokens
+
+
+def column_widths(font, weight):
+    """COLUMNS widths in `font`; none when CoreText can't resolve it."""
+    bold = weight in ("semibold", "bold")
+    widths = {}
+    for token, texts in COLUMNS.items():
+        width = width_of(font, COLUMN_FONT_SIZE, texts, bold=bold)
+        if width is None:
+            return {}
+        widths[token] = math.ceil(width + COLUMN_SLACK)
+    return widths
 
 
 # Ghostty follows the look through an include its config loads last

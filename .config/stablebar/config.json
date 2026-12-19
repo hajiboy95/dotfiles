@@ -21,7 +21,11 @@
     "font": "Hack Nerd Font",
     "fontWeight": "regular",
     "iconFont": "Hack Nerd Font",
-    "fontSize": 13.5
+    "fontSize": 13.5,
+    "rateWidth": 61,
+    "valueWidth": 21,
+    "labelWidth": 21,
+    "percentWidth": 10
   },
   "bar": {
     "height": 32,
@@ -838,7 +842,7 @@
                     "alignment": "leading",
                     "style": {
                       "foreground": "@token.text",
-                      "width": 24
+                      "width": "@token.labelWidth"
                     }
                   },
                   {
@@ -854,14 +858,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -884,14 +888,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -917,14 +921,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -949,7 +953,7 @@
                     "alignment": "leading",
                     "style": {
                       "foreground": "@token.text",
-                      "width": 24
+                      "width": "@token.labelWidth"
                     }
                   },
                   {
@@ -965,14 +969,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -995,14 +999,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -1028,14 +1032,14 @@
                         "transition": "none",
                         "alignment": "trailing",
                         "style": {
-                          "width": 22
+                          "width": "@token.valueWidth"
                         }
                       },
                       {
                         "type": "text",
                         "text": "%",
                         "style": {
-                          "width": 10
+                          "width": "@token.percentWidth"
                         },
                         "alignment": "leading"
                       }
@@ -1205,7 +1209,7 @@
                 "field": "net.uploadRate",
                 "alignment": "trailing",
                 "style": {
-                  "width": 52
+                  "width": "@token.rateWidth"
                 },
                 "transition": "none"
               }
@@ -1248,7 +1252,7 @@
                 "field": "net.downloadRate",
                 "alignment": "trailing",
                 "style": {
-                  "width": 52
+                  "width": "@token.rateWidth"
                 },
                 "transition": "none"
               }
