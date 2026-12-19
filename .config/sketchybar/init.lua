@@ -1,20 +1,17 @@
 require("globals")
--- Build the AX menu helper (menus, control center): its bin/ is
--- gitignored, so a fresh clone has none. make is a no-op when the
--- binary is up to date.
+-- The C helpers' bin/ is gitignored, so a fresh clone has none; make
+-- is a no-op when a binary is up to date.
 os.execute('cd "$CONFIG_DIR/helpers/menus" && make >/dev/null 2>&1')
 os.execute('cd "$CONFIG_DIR/helpers/events" && make >/dev/null 2>&1')
 os.execute('cd "$CONFIG_DIR/helpers/mouse" && make >/dev/null 2>&1')
--- 1. Setup Bar and Defaults
-SBAR.begin_config() -- Pauses redraw for faster loading
+SBAR.begin_config()
 
 local separator_module = require("items.separator")
 
--- Left Side
 require("items.menus")
 separator_module.create("menu_separator")
 
--- Right Side (Order: Right -> Left)
+-- Right items, from the right edge inwards.
 -- An invisible anchor at the right pill's far end for the month view:
 -- right items lay out in the order they are added, so it must come
 -- first. (A `--move` at load runs before the items exist.)
@@ -43,11 +40,10 @@ require("items.spotify")
 separator_module.create("resources_separator")
 require("items.resources")
 
--- 4. Finalize
 -- The active look's pill shape (or strip), now that the pills exist.
 THEME.apply_shape()
 -- Ghostty follows the active scheme from the start, not only on a pick.
 THEME.sync_ghostty()
 SBAR.end_config()
 
-SBAR.event_loop() -- This keeps the lua process alive
+SBAR.event_loop()

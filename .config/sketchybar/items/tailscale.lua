@@ -1,6 +1,4 @@
--- ==========================================================
--- TAILSCALE: state, exit node, and a menu to change them
--- ==========================================================
+-- Tailscale: state, exit node, and a menu to change them.
 -- The app-font Tailscale glyph: accent while connected, dimmed
 -- otherwise; the exit node's name shows while one routes traffic.
 -- Right click connects/disconnects. Left click opens a menu:

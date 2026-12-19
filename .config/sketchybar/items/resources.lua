@@ -1,8 +1,6 @@
--- ==========================================================
--- CPU INDICATOR
--- ==========================================================
+-- CPU, GPU and RAM load, then network throughput.
 
-local core_count = 1 -- default fallback
+local core_count = 1
 local handle = io.popen("sysctl -n machdep.cpu.thread_count")
 if handle then
 	local result = handle:read("*a")
@@ -10,9 +8,6 @@ if handle then
 	handle:close()
 end
 
--- CPU and GPU draw as live graphs (one sample per tick, 0..1) with
--- the current percentage beside them. GPU load is ioreg's "Device
--- Utilization %" of the Apple GPU: no sudo, ~20 ms a read.
 local graph_width = 140
 
 -- CPU, GPU and RAM as compact "icon NN%" items in the bar. A click on
@@ -136,16 +131,11 @@ metrics[1].compact:subscribe("mouse.exited.global", function()
 	metrics[1].compact:set({ popup = { drawing = false } })
 end)
 
--- ==========================================================
--- NETWORK INDICATOR (Stacked Up/Down)
--- ==========================================================
-
--- 1. Configuration
-local interface = "en0" -- WiFi usually en0, Ethernet might be en1
-local popup_width = 50 -- Fixed width to prevent jitter when numbers change
+-- Hard-coded: on Ethernet or any other interface the readout stays 0.
+local interface = "en0"
+local popup_width = 50 -- fixed, so the readout does not jitter
 local position = "left"
 
--- 2. Helper: Format speed (kbps vs Mbps)
 local function format_speed(speed_val)
 	local speed = tonumber(speed_val) or 0
 	if speed > 999 then
@@ -155,15 +145,13 @@ local function format_speed(speed_val)
 	end
 end
 
--- 3. Create Network Items
 local pad_r = 4
 local arrow_shift = pad_r * 0.75
--- Top Layer: Upload Speed
 local network_up = SBAR.add("item", "network_up", {
 	position = position,
-	width = 0, -- Width 0 allows it to overlap with the item below it
+	width = 0, -- zero width stacks upload over download
 	update_freq = 2,
-	y_offset = 5, -- Shift Up
+	y_offset = 5,
 	label = {
 		font = { size = DEFAULT_ITEM.label.font.size * 0.75 },
 		string = "0 kbps",
@@ -178,10 +166,9 @@ local network_up = SBAR.add("item", "network_up", {
 	},
 })
 
--- Bottom Layer: Download Speed
 local network_down = SBAR.add("item", "network_down", {
 	position = position,
-	y_offset = -5, -- Shift Down
+	y_offset = -5,
 	label = {
 		font = { size = DEFAULT_ITEM.label.font.size * 0.75 },
 		string = "   0 kbps",
@@ -197,49 +184,36 @@ local network_down = SBAR.add("item", "network_down", {
 	},
 })
 
--- 4. Update Logic
 local function network_update()
-	-- `ifstat` gives us current throughput. -b = simpler output, 0.1 = sample time, 1 = count
 	SBAR.exec("ifstat -i " .. interface .. " -b 0.1 1 | tail -n1", function(result)
 		local down, up = result:match("(%d+%.?%d*)%s+(%d+%.?%d*)")
 		down = tonumber(down) or 0
 		up = tonumber(up) or 0
 
-		-- Update Down (Bottom)
 		network_down:set({
 			label = { string = format_speed(down) },
-			icon = { highlight = (down > 0) }, -- Highlight icon if active
+			icon = { highlight = (down > 0) },
 		})
 
-		-- Update Up (Top)
 		network_up:set({
 			label = { string = format_speed(up) },
-			icon = { highlight = (up > 0) }, -- Highlight icon if active
+			icon = { highlight = (up > 0) },
 		})
 	end)
 end
 
 network_up:subscribe("routine", network_update)
 
--- ==========================================================
--- FINAL BRACKET (Unified Background)
--- ==========================================================
-
--- Wrap CPU, RAM, and Network into one single bracket
 SBAR.add("bracket", "resources.bracket", {
 	"cpu",
 	"gpu",
 	"memory",
-	"network_up", -- Top part of stack
-	"network_down", -- Bottom part of stack (defines the width)
+	"network_up",
+	"network_down", -- the stack's width comes from this one
 }, {
 	background = { drawing = true },
 })
 
--- ==========================================================
--- FORCE INITIAL UPDATES
--- ==========================================================
--- Call these immediately so we don't wait 2-5s for the first numbers
 for _, m in ipairs(metrics) do
 	m.update()
 end

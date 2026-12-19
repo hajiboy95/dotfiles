@@ -1,25 +1,19 @@
 #!/bin/zsh
-# shellcheck disable=SC1071
 
-# 🚀 Antigravity Agent Jailbreak (Fixes Terminal Blindness)
+# Antigravity's agent reads the terminal as text: a plain prompt and no hooks,
+# whose escape codes it cannot parse.
 if [[ -n "$ANTIGRAVITY_AGENT" ]]; then
     export PS1='$ '
-    # Unset noisy hooks that inject escape codes or extra output
     unset -f precmd precmd_functions chpwd chpwd_functions 2>/dev/null || true
-    # shellcheck disable=SC2034
     precmd_functions=()
-    # shellcheck disable=SC2034
     chpwd_functions=()
 
     return
 fi
 
-### 🛠️ Zsh Configuration
-
 typeset -U fpath FPATH
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
-# Initialize completions ONCE for everything (Docker, Git, Zsh, etc.)
 # compinit's security scan walks every fpath entry on each shell start. Do the
 # full scan at most once a day and reuse the cached dump (-C) in between.
 autoload -Uz compinit
@@ -37,12 +31,8 @@ else
 fi
 unset _zcompdump _zcompdump_mtime
 
-### 🐢 Toolchains (NVM, etc.)
-# shellcheck disable=SC1091
 [ -f "$HOME/.env_power.zsh" ] && source "$HOME/.env_power.zsh"
 
-# 🔄 Automatic `.nvmrc` switcher
-# Switches Node version automatically when entering a directory with a .nvmrc file
 autoload -U add-zsh-hook
 load-nvmrc() {
   if [[ -f .nvmrc && -r .nvmrc ]]; then
@@ -50,34 +40,28 @@ load-nvmrc() {
   fi
 }
 add-zsh-hook chpwd load-nvmrc
-load-nvmrc # Run on startup
+load-nvmrc
 
-### 🧭 Utilities
-# 🔐 ssh: hand remote hosts a TERM they are guaranteed to have terminfo for.
+# ssh: hand remote hosts a TERM they are guaranteed to have terminfo for.
 # Ghostty keeps its xterm-ghostty entry inside the app bundle, so a host that has
 # never seen Ghostty would otherwise report an unknown terminal type.
 ssh() {
   TERM=xterm-256color command ssh "$@"
 }
 
-# 🧭 zoxide (cd replacement)
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh --cmd cd)"
 fi
 
-# 🔍 fzf (fuzzy finder)
 if command -v fzf >/dev/null 2>&1; then
-  # shellcheck disable=SC1090
   source <(fzf --zsh)
   bindkey '^Z' fzf-cd-widget
 fi
 
-# Direnv Hook (Automatic Venv Switching)
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
 fi
 
-# 🦇 Use 'bat' instead of 'cat' if available
 if command -v bat >/dev/null 2>&1; then
   alias cat='bat'
 fi
@@ -100,38 +84,20 @@ _fzf_comprun() {
   esac
 }
 
-### 🍺 Homebrew Settings
 export HOMEBREW_NO_ENV_HINTS=1
 
-# ==========================================
-# 🎨 UI & COLORS (Starship + Ghostty)
-# ==========================================
-
-# 1. Leave TERM to the terminal. Ghostty reports xterm-ghostty, whose terminfo
-# adds curly and coloured underlines (Smulx, Setulc) that xterm-256color lacks;
-# truecolor comes from COLORTERM either way. Ghostty ships that terminfo inside
-# its own bundle rather than the system database, so only remote hosts need the
-# older value -- see the ssh wrapper above.
-
-# 2. Enable color output for standard macOS commands
+# TERM is left to Ghostty: its xterm-ghostty terminfo adds curly and coloured
+# underlines that xterm-256color lacks (remote hosts get the ssh wrapper above).
 export CLICOLOR=1
-
-# 3. Alias 'grep' to always use colors
 alias grep='grep --color=auto'
 
-# 4. Load Starship Prompt
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
 
-# 5. Syntax Highlighting
 syntax_path="$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 [[ -f $syntax_path ]] && source "$syntax_path"
 unset syntax_path
-
-# ==========================================
-# 🖼️ STARTUP EYE CANDY
-# ==========================================
 
 function generate_quote() {
     if [[ "$LINES" -lt 60 ]]; then
@@ -144,24 +110,12 @@ function generate_quote() {
             local random_cow=${very_small_animals[$RANDOM % ${#very_small_animals[@]} + 1]}
             fortune -s | cowsay -f "$random_cow" 2>/dev/null | lolcrab
         else
-            # Not enough room for a cow, just text
             fortune -s | lolcrab
         fi
     else
         fortune | cowsay -r | lolcrab
     fi
 }
-
-# function print_banner() {
-#     if [[ "$LINES" -ge "$BANNER_HEIGHT_THRESHOLD" ]]; then
-#       fastfetch
-#       echo ""
-#     fi
-#     generate_quote
-# }
-
-# # Run on startup
-# print_banner
 
 # Override clear, but only where the cow pipeline exists. Without the guard a
 # fresh machine turns every `clear` into three command-not-found errors.

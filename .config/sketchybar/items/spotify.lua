@@ -1,13 +1,11 @@
--- ==========================================================
--- SPOTIFY INDICATOR (Inline)
--- ==========================================================
+-- Spotify, inline.
 -- Driven by Spotify's own PlaybackStateChanged notification, whose
 -- payload already carries the state, title and artist, so a change
 -- costs no AppleScript round trip. AppleScript runs only for the
 -- initial read and for clicks, and never while Spotify is closed
 -- (a `tell` to a closed app can launch it).
 
-local max_chars = 30 -- Truncate the "title - artist" label past this
+local max_chars = 30 -- of the "title - artist" label
 
 local app_icon = require("helpers.app_font")
 local logo = app_icon(":spotify:", "\u{f1bc}", DEFAULT_ITEM.icon.font.size * 1.2)

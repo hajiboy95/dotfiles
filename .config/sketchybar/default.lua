@@ -7,11 +7,9 @@ local item_padding = 10
 -- MacBook, NSScreen.safeAreaInsets.top) so it covers it fully; the
 -- pills take nearly all of it, so they end level with the notch.
 local bar_height = 32
-local height = shape.height -- item pill height
+local height = shape.height
 local size = 13.5
--- Define default item properties
 local default_item = {
-	-- always the left object
 	icon = {
 		font = {
 			family = "Hack Nerd Font",
@@ -22,7 +20,6 @@ local default_item = {
 		padding_right = item_padding,
 		y_offset = 1,
 	},
-	-- always the right object
 	label = {
 		font = {
 			family = "Hack Nerd Font",
@@ -55,9 +52,7 @@ local default_item = {
 
 SBAR.default(default_item)
 SBAR.default({ background = { drawing = false } })
--- Add Bar
 SBAR.bar({
-	-- position = "top",
 	height = bar_height,
 	-- Transparent: only the item pills draw; the wallpaper shows
 	-- between them.
@@ -69,6 +64,5 @@ SBAR.bar({
 	-- SketchyBar under Never dimmed (which cuts the whole bar rect).
 	topmost = "window",
 })
-
 
 return default_item

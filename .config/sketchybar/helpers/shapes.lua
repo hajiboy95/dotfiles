@@ -2,10 +2,8 @@
 -- — shape, size, gaps, font and Liquid Glass. Picking a look also
 -- wears its own palette; a colour picked afterwards changes colours
 -- only. A look writes EVERY key below, so nothing of the previous one
--- lingers (a colour-only palette that bundled a glow could never
--- switch it off again: KiwiDesk #578; its bundled looks are total
--- the same way). Sizes follow KiwiDesk's bundled looks. Never
--- written: edges.
+-- lingers (KiwiDesk #578). Sizes follow KiwiDesk's bundled looks.
+-- Never written: edges.
 local M = {}
 
 M.order = { "glass", "strip", "tiler", "neon", "retro", "kiwidesk" }
@@ -331,7 +329,7 @@ function M.kiwidesk_command(name, force)
 		{ "sticky.set_liquid_glass", either(k.sticky_glass, k.glass) },
 		{ "set_shortcut_panel_liquid_glass", either(k.panel_glass, k.glass) },
 		-- How far the fill fades across the glass (0 even, 100 to an
-		-- eighth). Newer than KiwiDesk 3.2.0, which refuses it unheard.
+		-- eighth).
 		{ "kiwishelf.set_fill_fade", k.fill_fade },
 		{ "border.set_width", k.ring },
 		{ "border.set_corner_style", k.corners },

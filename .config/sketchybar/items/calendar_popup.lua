@@ -1,6 +1,4 @@
--- ==========================================================
--- MONTH VIEW (popup on the clock)
--- ==========================================================
+-- Month view, the popup on the clock.
 -- Title "October 2026", a Mo–Su header and up to six week rows in
 -- Hack (equal-width digits keep the columns). Scroll over it to move
 -- through months, Shift- or Option-scroll through years; click the

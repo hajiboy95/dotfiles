@@ -7,7 +7,7 @@ local battery = SBAR.add("item", "battery", {
 			style = "Regular",
 		},
 	},
-	label = { drawing = false }, -- Hidden by default
+	label = { drawing = false },
 })
 
 local function battery_update()
@@ -18,7 +18,6 @@ local function battery_update()
 			local charge_num = tonumber(charge)
 			local is_charging = batt_info:find("AC Power")
 
-			-- 1. COLOR & LABEL LOGIC
 			local color = COLORS.text_color
 			local should_draw_label = false
 
@@ -30,7 +29,6 @@ local function battery_update()
 				should_draw_label = true
 			end
 
-			-- 2. ICON LOGIC
 			local icon
 			if is_charging then
 				icon = ""
@@ -54,12 +52,11 @@ local function battery_update()
 
 			local icon_padding = DEFAULT_ITEM.icon.padding_right * (should_draw_label and 0.5 or 1.0)
 
-			-- Apply the updates
 			battery:set({
 				icon = {
 					string = icon,
 					color = color,
-					padding_right = icon_padding, -- Apply the dynamic padding here
+					padding_right = icon_padding,
 				},
 				label = { string = charge .. "%", color = color, drawing = should_draw_label },
 			})
@@ -67,10 +64,7 @@ local function battery_update()
 	end)
 end
 
--- 4. INTERACTION
--- Show percentage when hovering, hide when leaving
 battery:subscribe("mouse.entered", function()
-	-- When hovering, we force the label ON, so we must force the padding SMALL
 	battery:set({
 		icon = { padding_right = DEFAULT_ITEM.icon.padding_right * 0.5 },
 		label = { drawing = true },
@@ -78,8 +72,6 @@ battery:subscribe("mouse.entered", function()
 end)
 
 battery:subscribe("mouse.exited", function()
-	-- Re-run the update logic. This will reset the padding to normal
-	-- unless the battery is low (label stays on).
 	battery_update()
 end)
 

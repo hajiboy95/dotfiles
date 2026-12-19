@@ -1,9 +1,7 @@
--- 1. CONFIGURATION
 local default_duration = 25 * 60
 local sound_path = "/System/Library/PrivateFrameworks/ScreenReader.framework/Versions/A/Resources/Sounds/"
 local active_timer_end = nil
 
--- 2. HELPERS
 local function play_sound(file)
 	SBAR.exec("afplay " .. sound_path .. file)
 end
@@ -13,15 +11,13 @@ local function format_time(seconds)
 	return string.format("%02d:%02d", m, s)
 end
 
--- 4. CREATE MAIN ITEM
 local timer = SBAR.add("item", "pomodoro", {
 	position = "right",
 	icon = { string = "􀐱", y_offset = 1 },
 	label = { drawing = false },
-	update_freq = 0, -- Don't update unless running
+	update_freq = 0,
 })
 
--- 5. LOGIC: Stop
 local function stop_timer()
 	active_timer_end = nil
 	timer:set({
@@ -33,14 +29,13 @@ local function stop_timer()
 	play_sound("TrackingOff.aiff")
 end
 
--- 6. LOGIC: Start
 local function start_timer(duration_seconds)
 	if not duration_seconds then
 		return
 	end
 	active_timer_end = os.time() + duration_seconds
 	timer:set({
-		update_freq = 1, -- Start ticking every second
+		update_freq = 1,
 		popup = { drawing = false },
 	})
 	play_sound("TrackingOn.aiff")
@@ -55,14 +50,13 @@ local function open_custom_settimer()
 			.. 'buttons {"Cancel", "Start"} '
 			.. 'default button "Start"\'',
 		function(result)
-			-- 1. Try to match "MM:SS" format first (e.g., 5:30)
+			-- "MM:SS" (5:30) first, then plain minutes (25).
 			local m, s = result:match("text returned:(%d+):(%d+)")
 			if m and s then
 				start_timer(tonumber(m) * 60 + tonumber(s))
 				return
 			end
 
-			-- 2. Fallback to just "Minutes" (e.g., 25)
 			local m_only = result:match("text returned:(%d+)")
 			if m_only then
 				start_timer(tonumber(m_only) * 60)
@@ -71,7 +65,6 @@ local function open_custom_settimer()
 	)
 end
 
--- 7. LOGIC: Update Loop
 timer:subscribe("routine", function()
 	if not active_timer_end then
 		return
@@ -97,7 +90,6 @@ timer:subscribe("routine", function()
 
 		play_sound("GuideSuccess.aiff")
 
-		-- open popup
 		SBAR.exec(
 			'osascript -e \'tell application "System Events" to display dialog "Timer finished!" '
 				.. 'buttons {"OK"} default button "OK" with title "Pomodoro" with icon caution\''
@@ -105,7 +97,6 @@ timer:subscribe("routine", function()
 	end
 end)
 
--- 8. CREATE POPUP MENU
 local presets = { 5, 10, 25, 45 }
 
 for _, mins in ipairs(presets) do
@@ -125,7 +116,6 @@ for _, mins in ipairs(presets) do
 		start_timer(mins * 60)
 	end)
 
-	-- Add hover highlight so the user knows they are clicking it
 	p:subscribe("mouse.entered", function()
 		p:set({ background = { drawing = true, color = 0x33ffffff } })
 	end)
@@ -134,7 +124,6 @@ for _, mins in ipairs(presets) do
 	end)
 end
 
--- 9. CREATE "CUSTOM" INPUT ITEM
 local custom = SBAR.add("item", "timer.custom", {
 	position = "popup." .. timer.name,
 	icon = { drawing = false },
@@ -159,7 +148,6 @@ custom:subscribe("mouse.exited", function()
 	custom:set({ background = { drawing = false } })
 end)
 
--- 10. MOUSE INTERACTIONS
 timer:subscribe("mouse.clicked", function(env)
 	if env.BUTTON == "right" then
 		if active_timer_end then
@@ -173,7 +161,6 @@ timer:subscribe("mouse.clicked", function(env)
 	end
 end)
 
--- Event Handling
 timer:subscribe({ "mouse.exited.global" }, function()
 	timer:set({ popup = { drawing = false } })
 end)

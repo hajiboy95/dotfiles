@@ -228,9 +228,12 @@ end)
 -- `kiwidesk watch`, restarted with the bar; it reconnects across a
 -- KiwiDesk relaunch and stays silent without the CLI.
 SBAR.add("event", "kiwi_look")
-SBAR.exec("pkill -f '[k]iwidesk watch look_change' >/dev/null 2>&1; "
-	.. "command -v kiwidesk >/dev/null 2>&1 && "
-	.. "{ nohup kiwidesk watch look_change -- sketchybar --trigger kiwi_look >/dev/null 2>&1 & }; true")
+-- pkill first, so a hot reload does not stack a second watcher.
+SBAR.exec(
+	"pkill -f '[k]iwidesk watch look_change' >/dev/null 2>&1; "
+		.. "command -v kiwidesk >/dev/null 2>&1 && "
+		.. "{ nohup kiwidesk watch look_change -- sketchybar --trigger kiwi_look >/dev/null 2>&1 & }; true"
+)
 picker_trigger:subscribe("kiwi_look", THEME.follow_kiwidesk)
 
 THEME.on_change(paint)

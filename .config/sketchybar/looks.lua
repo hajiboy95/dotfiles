@@ -4,17 +4,14 @@ local colors = {}
 local config_dir = os.getenv("CONFIG_DIR")
 local theme_file = config_dir .. "/helpers/active_theme.txt"
 
--- Create the directory once when the script loads if not available yet
 os.execute("mkdir -p " .. config_dir .. "/helpers")
 
--- 1. Define Common Colors
 colors.white = 0xffffffff
 colors.transparent = 0x00000000
 colors.red = 0xffff4444
 colors.orange = 0xffffa500
 colors.charging = 0xffffd700
 
--- 2. Define Your Schemes
 local schemes = {
 	gruvbox = {
 		look = "retro", -- default look (helpers/shapes.lua): warm, print-era palette
@@ -42,7 +39,7 @@ local schemes = {
 		bar_color = 0x40001f30,
 		accent_color = 0xfa001f30,
 		secondary_accent = 0xff397d89,
-		space_focused_window = 0xff8a1c7c, -- Magenta: the old cyan matched the cyan pill
+		space_focused_window = 0xff8a1c7c, -- magenta: cyan would match the cyan pill
 		disabled_color = 0xff397d89,
 		background = 0xff2cf9ed,
 		background_border = 0xfa001f30,
@@ -172,7 +169,7 @@ local schemes = {
 	},
 }
 
--- 2b. The "kiwidesk" scheme: built at load from the active KiwiDesk
+-- The "kiwidesk" scheme: built at load from the active KiwiDesk
 -- profile's own colours (a missing key falls back to gui.json's
 -- shared look), so sketchybar and KiwiDesk wear one palette.
 -- Picking it hands KiwiDesk its profile colours back.
@@ -375,7 +372,7 @@ if kiwi_profile_values then
 	build_kiwidesk_scheme()
 end
 
--- 2c. Looks (helpers/shapes.lua) own the shape, Liquid Glass
+-- Looks (helpers/shapes.lua) own the shape, Liquid Glass
 -- included. The worn look is kept in helpers/active_look.txt; a
 -- colour switch keeps it. Each scheme names a default look, worn
 -- only until a look was ever picked.
@@ -400,8 +397,7 @@ end
 
 -- A scheme as worn under a look. Under Liquid Glass the pills turn
 -- glass-like: the hue at most 25% and a light rim. KiwiDesk's real
--- glass keeps the theme's own tint (glass_tint; the owner prefers it
--- as is), and the scheme's `glass` table fixes colours that only work
+-- glass keeps the theme's own tint (glass_tint), and the scheme's `glass` table fixes colours that only work
 -- on its opaque pill (teal's navy text). A copy: the scheme stays
 -- as written, so a later non-glass look gets it back whole.
 function colors.resolve(name, look)
@@ -438,7 +434,6 @@ function colors.resolve(name, look)
 	return data
 end
 
--- 3. Select Active Scheme
 local active_name
 local first_available = next(schemes)
 
@@ -453,7 +448,7 @@ end
 
 active_name = active_name or (schemes.kiwidesk and "kiwidesk") or first_available
 colors.look_pin = colors.look_pin or colors.effective_look(active_name)
--- 4. Merge. `colors.use` swaps the active scheme IN PLACE (the same
+-- `colors.use` swaps the active scheme IN PLACE (the same
 -- table every module holds as COLORS), so a live theme switch needs
 -- no reload: helpers/theme.lua re-applies the colours afterwards.
 local scheme_keys = {}
@@ -470,8 +465,8 @@ function colors.use(name)
 		colors[k] = v
 		scheme_keys[k] = true
 	end
-	-- Labels and icons read text_color; a scheme without one keeps its
-	-- accent, as before.
+	-- Labels and icons read text_color; a scheme without one uses its
+	-- accent.
 	if not data.text_color then
 		colors.text_color = colors.accent_color
 		scheme_keys.text_color = true
@@ -487,7 +482,7 @@ colors.use(active_name)
 colors.all_schemes = schemes
 colors.theme_file = theme_file
 
--- KiwiDesk colours per scheme key (replaces JankyBorders). Pushed
+-- KiwiDesk colours per scheme key. Pushed
 -- only when a theme is PICKED (items/theme_picker.lua), never at
 -- load, so KiwiDesk keeps its profile's colours until you choose.
 -- Live only (KiwiDesk does not save them). Anything not listed

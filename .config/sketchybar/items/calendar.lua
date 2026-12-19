@@ -1,8 +1,7 @@
--- 1. THE TIME (Top Line)
 local cal_time = SBAR.add("item", "cal.time", {
 	position = "right",
-	width = 0, -- Stack logic
-	y_offset = 5, -- Vertical lift (symmetric with the date)
+	width = 0, -- zero width stacks the time over the date
+	y_offset = 5,
 	label = {
 		font = { size = DEFAULT_ITEM.label.font.size * 0.85 },
 		align = "right",
@@ -11,10 +10,9 @@ local cal_time = SBAR.add("item", "cal.time", {
 	},
 })
 
--- 2. THE DATE (Bottom Line)
 local cal_date = SBAR.add("item", "cal.date", {
 	position = "right",
-	y_offset = -5, -- Vertical drop
+	y_offset = -5,
 	-- Hack like the time: script fonts such as Apple Chancery set
 	-- old-style figures, whose digits drop below the line ("02").
 	label = {
@@ -26,13 +24,11 @@ local cal_date = SBAR.add("item", "cal.date", {
 	icon = { drawing = false },
 })
 
--- 4. UPDATE LOGIC
 local function update_calendar()
 	cal_date:set({ label = { string = os.date("%a %b %d"):upper() } })
 	cal_time:set({ label = { string = os.date("%H:%M") } })
 end
 
--- 5. SUBSCRIPTIONS & INTERACTION
 cal_time:subscribe({ "routine", "system_woke" }, update_calendar)
 -- 5 s: the clock turns at most 5 s late (os.date is in-process).
 cal_time:set({ update_freq = 5 })
@@ -45,7 +41,6 @@ local function click_event()
 	month_view.toggle()
 end
 
--- Attach click to the whole group
 cal_time:subscribe("mouse.clicked", click_event)
 cal_date:subscribe("mouse.clicked", click_event)
 

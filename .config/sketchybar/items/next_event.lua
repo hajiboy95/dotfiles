@@ -1,6 +1,4 @@
--- ==========================================================
--- NEXT CALENDAR EVENT (only when one starts within 30 min)
--- ==========================================================
+-- Next calendar event, shown only when one starts within 30 min.
 -- helpers/events (EventKit) prints "<minutes>|<title>". The first
 -- run asks for calendar access for sketchybar. Click opens Calendar.
 

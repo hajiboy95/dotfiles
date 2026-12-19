@@ -1,12 +1,10 @@
--- ==========================================================
--- SPOTIFY MINI PLAYER (popup on left click)
--- ==========================================================
--- A card: the cover (with a progress line; click opens the song in
--- Spotify); right of it the title, "artist · elapsed / length" and
--- Spotify's volume; at the right, previous / play-pause / next. Everything but the volume comes from media-control while
--- Spotify is the now-playing source; the time ticks while the popup
--- is open. The cover is fetched in the background on every track
--- change, so the popup opens with it already in place.
+-- Spotify mini player, the popup on left click. A card: the cover
+-- (with a progress line; click opens the song in Spotify); right of it
+-- the title, "artist · elapsed / length" and Spotify's volume; at the
+-- right, previous / play-pause / next. Everything but the volume comes
+-- from media-control while Spotify is the now-playing source; the time
+-- ticks while the popup is open. The cover is fetched in the background
+-- on every track change, so the popup opens with it already in place.
 
 local config_dir = os.getenv("CONFIG_DIR")
 local cover_base = (os.getenv("TMPDIR") or "/tmp/") .. "sketchybar_spotify_cover_"
@@ -66,7 +64,9 @@ return function(anchor, control)
 	-- Click the cover: show the track in Spotify. Hover: an accent
 	-- border, as sketchybar has no hand cursor.
 	cover:subscribe("mouse.clicked", function()
-		SBAR.exec([[pgrep -xq Spotify && open "$(osascript -e 'tell application "Spotify" to spotify url of current track')"]])
+		SBAR.exec(
+			[[pgrep -xq Spotify && open "$(osascript -e 'tell application "Spotify" to spotify url of current track')"]]
+		)
 	end)
 	cover:subscribe("mouse.entered", function()
 		cover:set({ background = { border_width = 2, border_color = COLORS.accent_color } })
@@ -103,7 +103,6 @@ return function(anchor, control)
 	local volume_y = -20
 	local speaker_width = 20 -- pt
 	local slider_width = 100 -- pt
-
 
 	-- Spotify's own volume. With Spotify Connect it is the remote
 	-- device's volume, which the Mac volume does not reach. Spotify's
@@ -269,7 +268,17 @@ return function(anchor, control)
 		SBAR.exec(
 			string.format(
 				"%q %f %f %f %f %f %f %f %f %d %s",
-				band_helper, x, band_y, w, hit_height, x, y, w, h, hovered and 1 or 0, volume.name
+				band_helper,
+				x,
+				band_y,
+				w,
+				hit_height,
+				x,
+				y,
+				w,
+				h,
+				hovered and 1 or 0,
+				volume.name
 			),
 			function(result)
 				if id ~= watch_id then

@@ -1,6 +1,4 @@
--- ==========================================================
--- BLUETOOTH DEVICE BATTERIES
--- ==========================================================
+-- Bluetooth device batteries.
 -- Connected devices that report a battery, by kind (headphones,
 -- mouse, keyboard, speaker); earbuds count their lowest bud. Sits
 -- beside the Mac's battery; hidden when none is connected. Polled
