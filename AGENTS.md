@@ -20,10 +20,10 @@ with GNU Stow.
 | Path | What |
 |---|---|
 | `setup.sh`, `Brewfile` | Bootstrap and the app list |
-| `.zshrc`, `.zshenv`, `.env_power.zsh` | Shell |
+| `.zshrc`, `.zshenv`, `.zprofile`, `.env_power.zsh` | Shell |
 | `.config/sketchybar/` | The bar, in Lua (SbarLua) — see §3 |
-| `.config/KiwiDesk/init.lua` | KiwiDesk event hooks; `gui.json` and `profiles/` stay local |
-| `.config/ghostty`, `starship.toml`, `direnv/`, `raycast_scripts/` | Other tools |
+| `.config/KiwiDesk/init.lua` | KiwiDesk's optional Lua, a comments-only template; `gui.json` and `profiles/` stay local |
+| `.config/ghostty`, `starship.toml`, `direnv/` | Other tools |
 | `scripts/`, `bash_helpers/`, `notebook_cleaning/` | Repo-only helpers |
 
 SketchyBar layout: `init.lua` adds items in order; `globals.lua` sets

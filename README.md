@@ -70,10 +70,12 @@ only what earns the space:
   **Bluetooth device batteries** that fold into one glyph, the
   **next calendar event** shortly before it starts, a **pomodoro
   timer**, battery, volume and the clock.
-- **Themes** that switch live, with no reload, and repaint KiwiDesk to
-  match. The **KiwiDesk** theme reads the active KiwiDesk profile, its
-  colours, its font and whether it wears Liquid Glass, so both bars
-  look like one desk.
+- **Themes** that switch live, with no reload. Picking one in the bar
+  repaints KiwiDesk to match; changing KiwiDesk's look repaints the
+  bar, which listens through `kiwidesk watch look_change`. The
+  **KiwiDesk** theme reads the active KiwiDesk profile, its colours,
+  its font and whether it wears Liquid Glass, so both bars look like
+  one desk.
 
 Colour carries state, the same way in every theme: the accent means
 on or playing, plain text is information, dimmed is off, and
@@ -86,25 +88,28 @@ built on load with `make`, so a fresh clone needs no extra step.
 
 ### KiwiDesk
 
-`.config/KiwiDesk/init.lua` configures
-[KiwiDesk](https://github.com/KiwiCanopy/KiwiDesk), the tiling window
-manager that lays out every window. KiwiDesk also brings its own
-Space Bar and App Bar, styled to match SketchyBar.
+[KiwiDesk](https://github.com/KiwiCanopy/KiwiDesk) is the tiling
+window manager that lays out every window, with its own Space Bar and
+App Bar styled to match SketchyBar. Its settings live in its Settings
+window; `.config/KiwiDesk/init.lua` is a comments-only template for
+optional Lua.
 
 ### Shell
 
-- **zsh** (`.zshrc`, `.zshenv`) with completions cached for a day and
-  NVM loaded lazily (`.env_power.zsh`), so a new shell opens fast and
-  `node` is still there when you call it.
+- **zsh** (`.zshrc`, `.zshenv`, `.zprofile`) with completions cached
+  for a day and NVM loaded lazily (`.env_power.zsh`), so a new shell
+  opens fast and `node` is still there when you call it. `.zprofile`
+  holds the PATH, so Homebrew stays ahead of macOS's own tools.
 - [Starship](https://starship.rs) prompt, `eza` for `ls`, `bat` for
   `cat`, `zoxide`, `fzf` and `direnv`.
 - **Ghostty** (`.config/ghostty`): a quick terminal on
-  <kbd>⌃⌘Space</kbd>, slight transparency, Solarized Osaka Night.
+  <kbd>⌥T</kbd>, slight transparency, Solarized Osaka Night. The bar's
+  theme picker writes its colours to `sketchybar-colors`, which the
+  config includes last; set `follow_ghostty` to `false` in
+  `.config/sketchybar/looks.lua` to keep Ghostty's own theme.
 
 ### Odds and ends
 
-- **Raycast scripts** (`.config/raycast_scripts`) that send a
-  screenshot or the selected text to ChatGPT.
 - **Clean notebooks in git**: a global filter (`.gitattributes` +
   `.gitconfig`) strips outputs and metadata from every `.ipynb` as it
   is committed, using nbconvert from the `notebook_cleaning` uv
@@ -139,8 +144,11 @@ A few things the scripts can't do for you:
 
 - **Accessibility and Calendars.** Allow SketchyBar under System
   Settings ▸ Privacy & Security: Accessibility for the app menus,
-  Calendars for the next event. Spotify needs nothing: the bar reads
-  and controls it through macOS's Now Playing (`media-control`).
+  Calendars for the next event. The bar reads and controls Spotify
+  through macOS's Now Playing (`media-control`); its volume slider,
+  and clicks while Spotify is not the Now Playing app, use AppleScript
+  and need Automation permission for Spotify, which macOS asks for on
+  first use.
 - **Optimized Battery Charging.** If you use a charge limiter such as
   Battery Toolkit, turn it off so the two don't fight: System
   Settings ▸ Battery ▸ ⓘ next to Battery Health.
