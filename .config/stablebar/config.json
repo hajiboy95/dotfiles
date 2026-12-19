@@ -1701,7 +1701,6 @@
       "group": "status",
       "transition": "none",
       "style": {
-        "paddingTrailing": 4,
         "height": 28
       },
       "events": [
@@ -1723,7 +1722,7 @@
             "style": {
               "fontName": "sketchybar-app-font",
               "fontSize": 14,
-              "offsetX": 3.5,
+              "offsetX": 2.3,
               "offsetY": 0
             }
           },
