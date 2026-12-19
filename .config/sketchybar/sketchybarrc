@@ -10,8 +10,7 @@ os.execute("[ ! -f $HOME/.local/share/sketchybar_lua/sketchybar.so ] || [ $(comm
 -- Cap the service logs on each load: a command-stream storm once grew
 -- them to 1.7 GB. Truncate in place, which keeps the daemon's append fd.
 os.execute([[
-  prefix="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
-  logdir="$prefix/var/log/sketchybar"
+  logdir=/opt/homebrew/var/log/sketchybar
   for f in "$logdir/sketchybar.out.log" "$logdir/sketchybar.err.log"; do
     [ -f "$f" ] || continue
     if [ "$(stat -f%z "$f" 2>/dev/null || echo 0)" -gt $((25*1024*1024)) ]; then
@@ -20,7 +19,7 @@ os.execute([[
   done
 ]])
 
-package.cpath = package.cpath .. ";/Users/" .. os.getenv("USER") .. "/.local/share/sketchybar_lua/?.so"
+package.cpath = package.cpath .. ";" .. os.getenv("HOME") .. "/.local/share/sketchybar_lua/?.so"
 
 sbar = require("sketchybar")
 

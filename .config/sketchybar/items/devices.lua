@@ -2,7 +2,7 @@
 -- Connected devices that report a battery, by kind (headphones,
 -- mouse, keyboard, speaker); earbuds count their lowest bud. Sits
 -- beside the Mac's battery; hidden when none is connected. Polled
--- every 10 s (system_profiler ~0.1 s).
+-- every 30 s and on wake (system_profiler ~0.1 s).
 
 local glyphs = {
 	Headphones = "󰋋",
@@ -16,7 +16,7 @@ local fallback_glyph = "󰂯" -- Bluetooth
 
 local devices = SBAR.add("item", "devices", {
 	position = "right",
-	update_freq = 10, -- macOS sends no connect event; poll
+	update_freq = 30, -- macOS sends no connect event; poll
 	drawing = false,
 	icon = { drawing = false },
 	label = { padding_left = DEFAULT_ITEM.icon.padding_left },

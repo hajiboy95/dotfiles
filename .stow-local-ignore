@@ -35,6 +35,7 @@ Brewfile$
 ^/scripts$
 ^/bash_helpers$
 ^/notebook_cleaning$
+^/assets$
 ^/LICENSE$
 ^\.pre-commit-config\.yaml$
 ^\.luacheckrc$

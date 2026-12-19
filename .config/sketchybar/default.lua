@@ -3,9 +3,9 @@ local shape = COLORS.shape
 local border_width = shape.border
 local corner_raduis = shape.radius
 local item_padding = 10
--- The bar matches the menu bar under the notch (32 pt on this
--- MacBook, NSScreen.safeAreaInsets.top) so it covers it fully; the
--- pills take nearly all of it, so they end level with the notch.
+-- Set to the notch's menu bar height (NSScreen.safeAreaInsets.top,
+-- 32 pt on a notched MacBook) so the bar covers it and the pills,
+-- which take nearly all of it, end level with the notch.
 local bar_height = 32
 local height = shape.height
 local size = 13.5
