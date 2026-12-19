@@ -57,8 +57,8 @@ brew "pre-commit"
 brew "python@3.12"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.14"
-# Safe, concurrent, practical language
-brew "rust"
+# Rust toolchain installer
+brew "rustup"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
@@ -73,8 +73,6 @@ brew "zig"
 brew "zoxide"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-# Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar", trusted: true
 # Stripe CLI utility
 brew "stripe/stripe-cli/stripe"
 # Android SDK component
@@ -91,6 +89,7 @@ cask "betterdisplay"
 cask "claude-code"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Application icon font for SketchyBar
 cask "font-sketchybar-app-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -104,6 +103,8 @@ cask "mactex"
 cask "obsidian"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
+# Configurable menu bar
+cask "stablebar"
 # To-do list and time tracker
 cask "super-productivity"
 # Mesh VPN based on WireGuard
@@ -162,4 +163,7 @@ vscode "vscode-icons-team.vscode-icons"
 vscode "yzane.markdown-pdf"
 vscode "yzhang.markdown-all-in-one"
 vscode "zrnatoneto.dark-green"
+cargo "cargo-expand"
+cargo "cargo-mutants"
+cargo "flutter_rust_bridge_codegen"
 npm "corepack"
