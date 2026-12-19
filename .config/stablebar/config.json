@@ -837,7 +837,7 @@
                     "text": "CPU",
                     "alignment": "leading",
                     "style": {
-                      "foreground": "@token.textMuted",
+                      "foreground": "@token.text",
                       "width": 24
                     }
                   },
@@ -948,7 +948,7 @@
                     "text": "GPU",
                     "alignment": "leading",
                     "style": {
-                      "foreground": "@token.textMuted",
+                      "foreground": "@token.text",
                       "width": 24
                     }
                   },
@@ -1059,7 +1059,7 @@
                 "type": "symbol",
                 "name": "memorychip",
                 "style": {
-                  "foreground": "@token.textMuted",
+                  "foreground": "@token.text",
                   "width": 19
                 },
                 "alignment": "center"
