@@ -631,6 +631,43 @@ local function ghostty_hex(value)
 	return string.format("#%06x", value % 0x1000000)
 end
 
+-- Relative luminance of 0xAARRGGBB, 0 (black) to 1 (white).
+local function luminance(value)
+	local function channel(shift)
+		local c = math.floor(value / shift) % 0x100 / 255
+		return c <= 0.04045 and c / 12.92 or ((c + 0.055) / 1.055) ^ 2.4
+	end
+	return 0.2126 * channel(0x10000) + 0.7152 * channel(0x100) + 0.0722 * channel(1)
+end
+
+-- Scales the RGB of 0xAARRGGBB by `factor`, keeping its hue; opaque.
+local function scaled(value, factor)
+	local out = 0
+	for _, shift in ipairs({ 0x10000, 0x100, 1 }) do
+		local c = math.floor(value / shift) % 0x100
+		out = out + math.min(0xff, math.floor(c * factor + 0.5)) * shift
+	end
+	return 0xff000000 + out
+end
+
+-- Ghostty's theme keeps its light text, so a look's ground is darkened
+-- until that text reads on it, and its accent lightened until it shows.
+local function ghostty_ground(value)
+	local factor = 1
+	while luminance(scaled(value, factor)) > 0.06 and factor > 0.05 do
+		factor = factor * 0.85
+	end
+	return scaled(value, factor)
+end
+
+local function ghostty_accent(value)
+	local factor = 1
+	while luminance(scaled(value, factor)) < 0.25 and factor < 8 do
+		factor = factor * 1.2
+	end
+	return scaled(value, factor)
+end
+
 function colors.ghostty_config(scheme)
 	-- bar_color is every scheme's dark tint (a pill can be bright, as
 	-- teal's cyan), so the theme's light text stays readable on it.
@@ -638,7 +675,8 @@ function colors.ghostty_config(scheme)
 	-- answers a dark ground (teal's navy accent vanishes there).
 	local raw = schemes[scheme.active_scheme_name] or {}
 	local accent = (raw.kiwi and raw.kiwi.accent_color) or scheme.accent_color
-	local ground = ghostty_hex(scheme.bar_color)
+	accent = ghostty_accent(accent)
+	local ground = ghostty_hex(ghostty_ground(scheme.bar_color))
 	return table.concat({
 		"# Written by the sketchybar theme picker (looks.lua). Local, not in git.",
 		"background = " .. ground,

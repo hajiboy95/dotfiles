@@ -224,8 +224,13 @@ picker_trigger:subscribe("look_set", function(env)
 	end
 end)
 
--- KiwiDesk's init.lua sends this on its `look_change` event.
+-- KiwiDesk's `look_change` event reaches the bar through one
+-- `kiwidesk watch`, restarted with the bar; it reconnects across a
+-- KiwiDesk relaunch and stays silent without the CLI.
 SBAR.add("event", "kiwi_look")
+SBAR.exec("pkill -f '[k]iwidesk watch look_change' >/dev/null 2>&1; "
+	.. "command -v kiwidesk >/dev/null 2>&1 && "
+	.. "{ nohup kiwidesk watch look_change -- sketchybar --trigger kiwi_look >/dev/null 2>&1 & }; true")
 picker_trigger:subscribe("kiwi_look", THEME.follow_kiwidesk)
 
 THEME.on_change(paint)

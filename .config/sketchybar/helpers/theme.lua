@@ -154,36 +154,21 @@ function M.apply_look(look)
 	render(scheme, again and "force" or true)
 end
 
--- KiwiDesk looks with a theme of their own here: scheme, look. Any
--- other look is worn from its own colours and shape ("kiwidesk").
-local kiwidesk_looks = {
-	["Gruvbox Retro"] = { "gruvbox", "retro" },
-	["Black & White Tiler"] = { "blacknwhite", "tiler" },
-	["Purple Neon"] = { "purple", "neon" },
-}
-
--- KiwiDesk's look changed (its `look_change` event): wear it. Never
--- sends KiwiDesk anything back, or the two would answer each other
--- without end.
+-- KiwiDesk's look changed (its `look_change` event): wear it, every
+-- look from its own colours and shape. Never sends KiwiDesk anything
+-- back, or the two would answer each other without end.
 function M.follow_kiwidesk()
 	SBAR.exec("kiwidesk look.current 2>/dev/null", function(live)
 		if type(live) ~= "table" or type(live.colors) ~= "table" or type(live.style) ~= "table" then
 			return
 		end
-		local known = live.worn == "applied" and kiwidesk_looks[live.name]
-		if known then
-			if COLORS.active_scheme_name == known[1] and COLORS.look == known[2] then
-				return
-			end
-		else
-			if COLORS.kiwidesk_wears_active(live.colors) then
-				return
-			end
-			COLORS.adopt_kiwidesk(live)
-			known = { "kiwidesk", "kiwidesk" }
+		-- The echo of the bar's own pick: KiwiDesk already wears it.
+		if COLORS.kiwidesk_wears_active(live.colors) then
+			return
 		end
-		COLORS.look_pin = known[2]
-		render(known[1], false, true)
+		COLORS.adopt_kiwidesk(live)
+		COLORS.look_pin = "kiwidesk"
+		render("kiwidesk", false, true)
 	end)
 end
 
