@@ -13,9 +13,10 @@ Ghostty: writes ~/.config/ghostty/kiwidesk-colors (ground = the
 shelf fill darkened, accent lightened, as SketchyBar's looks.lua did)
 and reloads a running Ghostty with SIGUSR2.
 
-Shape: background_fit "full" draws one strip (bar.style) and clears
-the group pills and their spacing and padding, so every item sits the
-widgets' own padding apart; "hug" draws a pill per group.
+Shape: background_fit "full" under the plain style draws one strip
+(bar.style) and clears the group pills and their spacing and padding,
+so every item sits the widgets' own padding apart; "hug", or the
+boxed style, draws a pill per group.
 corner_roundness (%), outer_margin (bar inset, at least EDGE_CLEAR;
 pills keep a fixed 8 pt gap), border /
 border_width (strip or pill outline) and liquid_glass map onto
@@ -263,7 +264,10 @@ def number(style, key, fallback):
 def shape_for(look):
     """bar and groupDefaults edits for the KiwiShelf shape."""
     style = look.get("style", {})
-    full_strip = style.get("kiwishelf.background_fit") == "full"
+    # The fit reaches only the plain plate; boxed draws a box per item
+    # whatever the fit, so it stays pills (lua-reference set_background_fit).
+    boxed = style.get("kiwishelf.background_style") == "boxed"
+    full_strip = not boxed and style.get("kiwishelf.background_fit") == "full"
     roundness = max(0, min(number(style, "kiwishelf.corner_roundness", 100), 100)) / 100
     margin = max(0, number(style, "kiwishelf.outer_margin", 6))
     border = bool(style.get("kiwishelf.border"))
