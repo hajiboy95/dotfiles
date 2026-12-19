@@ -29,41 +29,9 @@ else
   echo "✔️ SbarLua already installed."
 fi
 
-# ==================== COMPILE MENUS HELPER ====================
-MENU_HELPER_DIR="$DOTFILES_DIR/.config/sketchybar/helpers/menus"
-
-if [ -f "$MENU_HELPER_DIR/makefile" ]; then
-  echo "🔨 Compiling 'menus' helper via makefile..."
-
-  # Run make inside the directory
-  (cd "$MENU_HELPER_DIR" && make) || true
-
-  # Verify the binary was actually created. A miss is reported but not fatal, so
-  # the remaining setup scripts still run.
-  if [ -x "$MENU_HELPER_DIR/bin/menus" ]; then
-    echo "✅ 'menus' helper compiled successfully."
-  else
-    echo "❌ Failed to compile 'menus' helper. Sketchybar menu items will be inert."
-  fi
-else
-  echo "⚠️ Makefile not found in $MENU_HELPER_DIR. Skipping compilation."
-fi
-# ==============================================================
-
-# The repo copy, not ~/.config: on a fresh Mac stow (06) has not linked it yet,
-# and find on a missing path would abort setup under set -e.
-echo "🔐 Making sketchybar scripts executable..."
-find "$DOTFILES_DIR/.config/sketchybar" -type f -name "*.sh" -exec chmod +x {} \;
-
-# ==================== KIWIDESK BINARY ====================
-# The spaces widget resolves the binary from KIWIDESK_BIN, then
-# ~/.local/bin/kiwidesk, then the Homebrew prefixes. The Brewfile's cask
-# installs it; a dev build can still be linked into ~/.local/bin:
-#   ln -sfn /path/to/KiwiDesk/.build/release/KiwiDesk ~/.local/bin/kiwidesk
 if [ -x "$HOME/.local/bin/kiwidesk" ] || command -v kiwidesk &>/dev/null; then
   echo "✔️ KiwiDesk binary found."
 else
-  echo "⚠️ No kiwidesk binary on this machine. The sketchybar spaces widget"
-  echo "   will draw empty until the KiwiDesk cask is installed."
+  echo "⚠️ No kiwidesk binary on this machine. The bar's KiwiDesk sync stays"
+  echo "   off until the KiwiDesk cask is installed."
 fi
-# ==============================================================

@@ -8,13 +8,9 @@
 
 # Exceptions
 !.config/sketchybar/
-!.config/sketchybar_bash/
-!.config/raycast_scripts/
 !.config/ghostty
-!.config/aerospace_scripts/
 !.config/starship.toml
 !.config/direnv/
-!.config/karabiner/
 !.config/KiwiDesk/
 .config/KiwiDesk/*
 # Only the event hooks are tracked. gui.json and profiles/ are GUI-managed and

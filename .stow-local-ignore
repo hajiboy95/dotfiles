@@ -29,7 +29,6 @@
 
 # Local setup scripts
 setup\.sh$
-RectangleConfig\.json$
 Brewfile$
 
 # Repo-only payload: these belong to the repo, not to $HOME

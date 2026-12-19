@@ -40,10 +40,6 @@ SBAR.add("bracket", "right.bracket", { "theme_picker", "pomodoro" }, { backgroun
 separator_module.create("spotify_separator", "right")
 require("items.spotify")
 
--- Spaces widget: retired for now — KiwiDesk's own Space Bar
--- shows the Spaces. items/spaces.lua is kept; re-enable with
--- require("items.spaces"). menus.lua's fade_*_spaces triggers
--- are harmless with no subscriber.
 separator_module.create("resources_separator")
 require("items.resources")
 

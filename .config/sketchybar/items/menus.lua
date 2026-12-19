@@ -76,8 +76,6 @@ local function open_menu()
 	end
 	APPLICATION_MENU_COLLAPSED = false
 
-	SBAR.trigger("fade_out_spaces")
-
 	SBAR.exec(menu_bin .. " -l", function(result)
 		if APPLICATION_MENU_COLLAPSED then
 			return
@@ -104,8 +102,6 @@ local function close_menu()
 			label = { color = 0x00000000 },
 		})
 	end)
-
-	SBAR.trigger("fade_in_spaces")
 
 	SBAR.delay(animation_seconds, function()
 		if APPLICATION_MENU_COLLAPSED then
