@@ -54,6 +54,9 @@ it protects against; most were learned by breaking it.
   run even if another is refused, silent without the CLI
   (`kiwi_shell` in `looks.lua`, `kiwidesk_command` in
   `helpers/shapes.lua`).
+- The bar follows KiwiDesk's look through `THEME.follow_kiwidesk`,
+  which paints the bar only. Never send KiwiDesk a setter from it:
+  each one fires `look_change` again.
 - After load, prefer `SBAR.exec` (async) to `io.popen`: a blocking
   call freezes the bar while it runs. Cache what must stay sync
   (as `style_of` does).

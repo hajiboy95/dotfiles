@@ -329,8 +329,9 @@ PY]]
 	return next(values) and values or nil
 end
 
--- "#RRGGBB" / "#RRGGBBAA" -> 0xAARRGGBB
+-- "#RRGGBB" / "#RRGGBBAA", the "#" optional -> 0xAARRGGBB
 local function argb(hex)
+	hex = "#" .. hex:gsub("^#", "")
 	local rgb = tonumber(hex:sub(2, 7), 16)
 	local alpha = #hex >= 9 and tonumber(hex:sub(8, 9), 16) or 0xff
 	return alpha * 0x1000000 + rgb
@@ -344,7 +345,7 @@ end
 colors.with_alpha = with_alpha
 
 local kiwi_profile_values = read_kiwidesk_profile()
-if kiwi_profile_values then
+local function build_kiwidesk_scheme()
 	local v = function(path, fallback)
 		local hex = kiwi_profile_values[path]
 		return hex and hex ~= "" and argb(hex) or fallback
@@ -369,6 +370,9 @@ if kiwi_profile_values then
 		popup_background = with_alpha(fill, 0xee),
 		popup_border = v("kiwishelf.highlight_color", 0xff564ab6),
 	}
+end
+if kiwi_profile_values then
+	build_kiwidesk_scheme()
 end
 
 -- 2c. Looks (helpers/shapes.lua) own the shape, Liquid Glass
@@ -538,7 +542,8 @@ local function kiwi_shell(pairs_list)
 	return "{ command -v kiwidesk >/dev/null 2>&1 && " .. table.concat(parts, "; ") .. "; } >/dev/null 2>&1"
 end
 
-function colors.kiwidesk_command(scheme)
+-- What picking `scheme` sends KiwiDesk: { verb, "#hex" } pairs.
+local function kiwi_pushes(scheme)
 	-- The KiwiDesk scheme hands the profile's exact colours back. Fonts
 	-- belong to the looks (helpers/shapes.lua).
 	if scheme.is_kiwidesk_profile then
@@ -549,7 +554,7 @@ function colors.kiwidesk_command(scheme)
 				table.insert(list, { entry[1], hex })
 			end
 		end
-		return kiwi_shell(list)
+		return list
 	end
 	local list = {}
 	for _, entry in ipairs(kiwi_map) do
@@ -572,7 +577,45 @@ function colors.kiwidesk_command(scheme)
 			table.insert(list, { entry[1], kiwi_hex(value) })
 		end
 	end
-	return kiwi_shell(list)
+	return list
+end
+
+function colors.kiwidesk_command(scheme)
+	return kiwi_shell(kiwi_pushes(scheme))
+end
+
+-- "#RRGGBB", "rrggbb" and "#rrggbbff" are one colour; "" is Automatic.
+local function same_hex(a, b)
+	local function full(hex)
+		hex = (hex or ""):upper():gsub("^#", "")
+		return #hex == 6 and hex .. "FF" or hex
+	end
+	return full(a) == full(b)
+end
+
+-- Whether KiwiDesk's live colours are the ones the active scheme
+-- sends: the echo of our own pick, which must not repaint the bar.
+-- A look holds no drag colours, so a path it lacks says nothing.
+function colors.kiwidesk_wears_active(live)
+	local path_of = {}
+	for _, entry in ipairs(kiwi_paths) do
+		path_of[entry[1]] = entry[2]
+	end
+	for _, push in ipairs(kiwi_pushes(colors)) do
+		local worn = live[path_of[push[1]]]
+		if worn and not same_hex(worn, push[2]) then
+			return false
+		end
+	end
+	return true
+end
+
+-- Rebuilds the "kiwidesk" scheme and look from what KiwiDesk wears
+-- now, saved or not (`look.current`).
+function colors.adopt_kiwidesk(live)
+	kiwi_profile_values = live.colors
+	shapes.set_own(live.style)
+	build_kiwidesk_scheme()
 end
 
 -- Ghostty follows the picked scheme through an include its config
