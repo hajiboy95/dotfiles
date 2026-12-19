@@ -26,3 +26,5 @@
 .config/ghostty/sketchybar-colors
 # StableBar store packages: installed from the app, not tracked
 .config/stablebar/packages/
+
+__pycache__/
